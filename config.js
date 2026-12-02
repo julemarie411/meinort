@@ -1,4 +1,4 @@
-/* Hier kommt die Google-Client-ID hinein (Schritt 2 der Anleitung). */
+/* Google-Client-ID für „Mein Ort“ */
 window.MEINORT_CONFIG = {
-  googleClientId: ""
+  googleClientId: "1056934416011-m3fttdn871k7dmunakji667c5r10vdca.apps.googleusercontent.com"
 };
