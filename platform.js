@@ -86,6 +86,7 @@
             if(LS.get("mo-pending",false)){ // Änderungen auf diesem Gerät, die noch nicht hochgeladen sind, gewinnen
               const local=LS.get("meinort-state-v1",null); if(local){ await writeRemote(local); LS.set("mo-pending",false); lastRemote=JSON.stringify(local); cb(snap(local)); }
             } else { const d=await readRemote(); lastRemote=d?JSON.stringify(d):null; cb(snap(d)); }
+            LS.set("mo-synced",true);
           }catch(e){ err&&err(e); return; }
           const poll=async()=>{ if(document.hidden||!token()) return; try{ const d=await readRemote(); const j=d?JSON.stringify(d):null; if(j&&j!==lastRemote){ lastRemote=j; cb(snap(d)); } }catch(e){} };
           setInterval(poll,45000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) poll(); });
@@ -93,9 +94,9 @@
         return ()=>{};
       },
       async set(data){
-        if(!token()){ LS.set("mo-pending",true); throw Object.assign(new Error("offline"),{code:"offline"}); }
+        if(!token()){ if(LS.get("mo-synced",false)) LS.set("mo-pending",true); throw Object.assign(new Error("offline"),{code:"offline"}); }
         try{ await writeRemote(data); lastRemote=JSON.stringify(data); LS.set("mo-pending",false); }
-        catch(e){ LS.set("mo-pending",true); throw e; }
+        catch(e){ if(LS.get("mo-synced",false)) LS.set("mo-pending",true); throw e; }
       }
     }; }
   };
