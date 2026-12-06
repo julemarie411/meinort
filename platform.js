@@ -9,7 +9,12 @@
     set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
     del(k){ try{ localStorage.removeItem(k); }catch(e){} }
   };
-  const SCOPES = "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata";
+  /* Modus: volle App oder „Küche“ (nur Essen, Einkauf, Rezepte) für den Partner */
+  const MODE = /[?&]essen\b/.test(location.search) ? "essen" : "";
+  window.MO_MODE = MODE;
+  const SCOPES = MODE==="essen"
+    ? "https://www.googleapis.com/auth/drive.file"
+    : "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file";
   const clientId = () => (LS.get("mo-gclient","") || CFG.googleClientId || "").trim();
   const redirectUri = () => location.origin + location.pathname.replace(/index\.html$/,"");
 
@@ -18,21 +23,21 @@
     const h = location.hash.slice(1);
     if(!/(^|&)(access_token|error)=/.test(h)) return;
     const p = new URLSearchParams(h);
-    let back = "heute";
-    try{ back = JSON.parse(atob(p.get("state")||"")).v || "heute"; }catch(e){}
+    let back = "heute", m="";
+    try{ const st=JSON.parse(atob(p.get("state")||"")); back = st.v || "heute"; m=st.m||""; }catch(e){}
     if(p.get("access_token")){
       LS.set("mo-gtoken",{t:p.get("access_token"),exp:Date.now()+(Number(p.get("expires_in"))||3600)*1000-60000});
       LS.set("mo-gconnected",true); LS.del("mo-gerror");
     } else {
       LS.set("mo-gerror",p.get("error")||"unbekannt");
     }
-    history.replaceState(null,"",redirectUri()+"#"+back);
+    history.replaceState(null,"",redirectUri()+(m==="essen"?"?essen":"")+"#"+back);
   })();
 
   const token = () => { const t=LS.get("mo-gtoken",null); return t&&t.exp>Date.now()?t.t:null; };
   function googleLogin(silent){
     const id=clientId(); if(!id) return false;
-    const st=btoa(JSON.stringify({v:(location.hash.slice(1)||"heute")}));
+    const st=btoa(JSON.stringify({v:(location.hash.slice(1)||"heute"),m:MODE}));
     const u=new URL("https://accounts.google.com/o/oauth2/v2/auth");
     u.search=new URLSearchParams({client_id:id,redirect_uri:redirectUri(),response_type:"token",scope:SCOPES,include_granted_scopes:"true",state:st,...(silent?{prompt:"none"}:{prompt:"consent"})}).toString();
     if(silent) LS.set("mo-gsilent",Date.now());
@@ -100,6 +105,141 @@
       }
     }; }
   };
+
+
+  /* ---------- Gemeinsamer Essensteil (geteilte Datei in Google Drive) ---------- */
+  const SH_NAME="Mein Ort – Essen (geteilt).json";
+  const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const hasIds=a=>Array.isArray(a)&&a.length>0&&a.every(x=>isObj(x)&&x.id!=null);
+  const prim=a=>Array.isArray(a)&&a.every(x=>x==null||typeof x!=="object");
+  function merge3(b,l,r){
+    if(same(l,r)) return l;
+    if(same(l,b)) return r;
+    if(same(r,b)) return l;
+    if((hasIds(l)||hasIds(r))&&(l==null||hasIds(l)||!l.length)&&(r==null||hasIds(r)||!r.length)){
+      const B=new Map((Array.isArray(b)?b:[]).filter(isObj).map(x=>[x.id,x])), Lm=new Map((l||[]).map(x=>[x.id,x])), Rm=new Map((r||[]).map(x=>[x.id,x]));
+      const order=[...(r||[]).map(x=>x.id),...(l||[]).map(x=>x.id).filter(id=>!Rm.has(id))], out=[];
+      for(const id of order){ const bi=B.get(id), li=Lm.get(id), ri=Rm.get(id);
+        if(li&&ri){ out.push(merge3(bi,li,ri)); continue; }
+        if(li&&!ri){ if(bi&&same(li,bi)) continue; out.push(li); continue; }
+        if(!li&&ri){ if(bi&&same(ri,bi)) continue; out.push(ri); } }
+      return out;
+    }
+    if(Array.isArray(l)&&Array.isArray(r)&&prim(l)&&prim(r)&&l.length!==7&&r.length!==7){
+      const bs=new Set(Array.isArray(b)?b.map(String):[]), ls=new Set(l.map(String)), rs=new Set(r.map(String)), out=[], seen=new Set();
+      for(const x of [...r,...l]){ const k=String(x); if(seen.has(k)) continue; seen.add(k);
+        const inL=ls.has(k), inR=rs.has(k), inB=bs.has(k);
+        if((inL&&inR)||(inL&&!inB)||(inR&&!inB)) out.push(x); }
+      return out;
+    }
+    if(Array.isArray(l)&&Array.isArray(r)){ const n=Math.max(l.length,r.length), bb=Array.isArray(b)?b:[], out=[];
+      for(let i=0;i<n;i++) out.push(merge3(bb[i],l[i],r[i])); return out; }
+    if(isObj(l)&&isObj(r)){ const bb=isObj(b)?b:{}, out={};
+      for(const k of new Set([...Object.keys(r),...Object.keys(l)])){
+        const inL=k in l, inR=k in r, inB=k in bb;
+        if(inL&&inR){ const v=merge3(bb[k],l[k],r[k]); if(v!==undefined) out[k]=v; }
+        else if(inL){ if(inB&&same(l[k],bb[k])) continue; out[k]=l[k]; }
+        else if(inR){ if(inB&&same(r[k],bb[k])) continue; out[k]=r[k]; } }
+      return out; }
+    if(l===undefined&&same(r,b)) return undefined;
+    if(r===undefined&&same(l,b)) return undefined;
+    return l!==undefined?l:r;
+  }
+  const SH={
+    keys:()=>(window.MO_APP&&MO_APP.keys)||[],
+    id(){ return LS.get("mo-shared-id",null)||(window.MO_APP&&MO_APP.get().sharedFileId)||null; },
+    part(){ const st=window.MO_APP?MO_APP.get():{}, o={}; SH.keys().forEach(k=>{ if(st[k]!==undefined) o[k]=JSON.parse(JSON.stringify(st[k])); }); return o; },
+    busy:false, again:false, err:"", t:0, last:0
+  };
+  let shBy="";
+  async function shRead(id){ const r=await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`); const j=await r.json(); shBy=isObj(j)&&typeof j.by==="string"?j.by:""; return isObj(j)&&isObj(j.data)?j.data:{}; }
+  async function shWrite(id,data){ await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({v:1,app:"Mein Ort",updated:new Date().toISOString(),by:(window.MO_APP&&MO_APP.who&&MO_APP.who())||"",data})}); }
+  async function sharedSync(){
+    const id=SH.id(); if(!id||!token()||!window.MO_APP) return;
+    if(SH.busy){ SH.again=true; return; } SH.busy=true;
+    try{
+      const R=await shRead(id), L=SH.part(), B=LS.get("mo-shared-base",null);
+      const M=B?merge3(B,L,R):Object.assign({},R,Object.fromEntries(Object.entries(L).filter(([k])=>!(k in R))));
+      SH.keys().forEach(k=>{ if(M[k]===undefined) delete M[k]; });
+      if(!same(M,L)){ const lines=B&&MO_APP.describe?MO_APP.describe(L,M):[]; const by=shBy; MO_APP.applyShared(M); if(lines.length&&MO_APP.notice) MO_APP.notice(by,lines); }
+      if(!same(M,R)){ await shWrite(id,M); const chk=await shRead(id); if(same(chk,M)) LS.set("mo-shared-base",M); else { LS.set("mo-shared-base",R); SH.again=true; } }
+      else LS.set("mo-shared-base",M);
+      SH.err=""; SH.last=Date.now();
+    }catch(e){ SH.err=e&&e.code==="needs_reauth"?"reauth":(String(e.message).includes("403")||String(e.message).includes("404"))?"access":"net"; }
+    finally{ SH.busy=false; if(SH.again){ SH.again=false; setTimeout(sharedSync,800); } }
+  }
+  window.MO_SHARED={
+    active:()=>!!SH.id(),
+    touch(){ if(!SH.id()) return; clearTimeout(SH.t); SH.t=setTimeout(sharedSync,1500); },
+    sync:sharedSync, status:()=>({id:SH.id(),err:SH.err,last:SH.last}),
+    async create(email){
+      if(!token()) throw Object.assign(new Error("Bitte zuerst mit Google verbinden."),{code:"needs_reauth"});
+      const data=SH.part(), meta={name:SH_NAME,mimeType:"application/json",description:"Gemeinsamer Essensteil von „Mein Ort“: Einkauf, Wochenplan, Rezepte, Vorrat."};
+      const b="mo"+Math.random().toString(36).slice(2);
+      const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({v:1,app:"Mein Ort",updated:new Date().toISOString(),data})}\r\n--${b}--`;
+      let id=SH.id();
+      if(!id){ const r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body}); id=(await r.json()).id;
+        LS.set("mo-shared-id",id); LS.set("mo-shared-base",data); MO_APP.setMeta({sharedFileId:id}); }
+      if(email){ await gfetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions?sendNotificationEmail=true&emailMessage=${encodeURIComponent("Hier ist unsere gemeinsame Essensliste aus „Mein Ort“. Öffne "+location.origin+location.pathname.replace(/index\.html$/,"")+"?essen und wähle die Datei einmal aus.")}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:"writer",type:"user",emailAddress:email})});
+        MO_APP.setMeta({sharedWith:email}); }
+      return id;
+    },
+    stop(){ LS.del("mo-shared-id"); LS.del("mo-shared-base"); window.MO_APP&&MO_APP.setMeta({sharedFileId:null}); },
+    async pick(){
+      const key=(CFG.googleApiKey||"").trim(), appId=(CFG.googleProjectNumber||String(clientId()).split("-")[0]||"").trim();
+      if(!key) throw new Error("Für die Dateiauswahl fehlt noch der API-Schlüssel in config.js.");
+      if(!token()) throw Object.assign(new Error("Bitte zuerst mit Google anmelden."),{code:"needs_reauth"});
+      if(!window.gapi) await new Promise((res,rej)=>{ const sc=document.createElement("script"); sc.src="https://apis.google.com/js/api.js"; sc.onload=res; sc.onerror=()=>rej(new Error("Die Google-Dateiauswahl konnte nicht geladen werden.")); document.head.appendChild(sc); });
+      await new Promise(res=>gapi.load("picker",res));
+      return new Promise((res,rej)=>{
+        const P=google.picker;
+        const shared=new P.DocsView(P.ViewId.DOCS).setMimeTypes("application/json").setOwnedByMe(false).setMode(P.DocsViewMode.LIST).setQuery("Mein Ort");
+        const all=new P.DocsView(P.ViewId.DOCS).setMimeTypes("application/json").setMode(P.DocsViewMode.LIST).setQuery("Mein Ort");
+        new P.PickerBuilder().setTitle("Gemeinsame Essensliste auswählen").setLocale("de").addView(shared).addView(all).setOAuthToken(token()).setDeveloperKey(key).setAppId(appId)
+          .setCallback(d=>{ if(d.action===P.Action.PICKED){ const id=d.docs[0].id; LS.set("mo-shared-id",id); LS.del("mo-shared-base"); res(id); sharedSync(); } else if(d.action===P.Action.CANCEL) rej(Object.assign(new Error("Abgebrochen"),{code:"cancelled"})); }).build().setVisible(true);
+      });
+    }
+  };
+  setInterval(()=>{ if(!document.hidden) sharedSync(); },25000);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) sharedSync(); });
+  addEventListener("load",()=>setTimeout(sharedSync,1200));
+
+  /* ---------- Fotos (Gerät + Google Drive App-Ordner) ---------- */
+  const IDB=()=>new Promise((res,rej)=>{ const r=indexedDB.open("meinort-fotos",1); r.onupgradeneeded=()=>r.result.createObjectStore("fotos"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
+  const idbDo=async(mode,fn)=>{ const db=await IDB(); return new Promise((res,rej)=>{ const tx=db.transaction("fotos",mode); const st=tx.objectStore("fotos"); const rq=fn(st); tx.oncomplete=()=>res(rq&&rq.result); tx.onerror=()=>rej(tx.error); }); };
+  const pmap=()=>LS.get("mo-photomap",{}), setPmap=m=>LS.set("mo-photomap",m);
+  async function findPhotoFile(id){ const m=pmap(); if(m[id]) return m[id];
+    const r=await gfetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q="+encodeURIComponent(`name='foto-${id}.jpg'`)); const j=await r.json();
+    const fid=j.files&&j.files[0]?j.files[0].id:null; if(fid){ m[id]=fid; setPmap(m); } return fid; }
+  async function uploadPhoto(id,blob){
+    const meta={name:`foto-${id}.jpg`,parents:["appDataFolder"],mimeType:"image/jpeg"};
+    const b="mo"+Math.random().toString(36).slice(2);
+    const body=new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: image/jpeg\r\n\r\n`,blob,`\r\n--${b}--`]);
+    const r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body});
+    const j=await r.json(); const m=pmap(); m[id]=j.id; setPmap(m);
+  }
+  async function flushPhotos(){
+    if(!token()) return; const pend=LS.get("mo-photo-pending",[]); if(!pend.length) return; const left=[];
+    for(const id of pend){ try{ const blob=await idbDo("readonly",st=>st.get(id)); if(blob) await uploadPhoto(id,blob); }catch(e){ left.push(id); } }
+    LS.set("mo-photo-pending",left);
+    const dels=LS.get("mo-photo-deletes",[]), dleft=[];
+    for(const id of dels){ try{ const fid=await findPhotoFile(id); if(fid) await gfetch(`https://www.googleapis.com/drive/v3/files/${fid}`,{method:"DELETE"}); const m=pmap(); delete m[id]; setPmap(m); }catch(e){ dleft.push(id); } }
+    LS.set("mo-photo-deletes",dleft);
+  }
+  window.MO_PHOTOS={
+    async put(id,blob){ await idbDo("readwrite",st=>st.put(blob,id)); const p=LS.get("mo-photo-pending",[]); p.push(id); LS.set("mo-photo-pending",p); flushPhotos().catch(()=>{}); },
+    async get(id){ let blob=null; try{ blob=await idbDo("readonly",st=>st.get(id)); }catch(e){}
+      if(blob) return blob; if(!token()) return null;
+      const fid=await findPhotoFile(id); if(!fid) return null;
+      const r=await gfetch(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media`); blob=await r.blob();
+      try{ await idbDo("readwrite",st=>st.put(blob,id)); }catch(e){} return blob; },
+    async del(id){ try{ await idbDo("readwrite",st=>st.delete(id)); }catch(e){}
+      LS.set("mo-photo-pending",LS.get("mo-photo-pending",[]).filter(x=>x!==id));
+      const d=LS.get("mo-photo-deletes",[]); d.push(id); LS.set("mo-photo-deletes",d); flushPhotos().catch(()=>{}); }
+  };
+  addEventListener("load",()=>setTimeout(()=>flushPhotos().catch(()=>{}),2500));
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) flushPhotos().catch(()=>{}); });
 
   /* ---------- Google Kalender (nur lesen) ---------- */
   const calCache=LS.get("mo-calcache",{});
@@ -176,9 +316,9 @@
 
   /* ---------- window.claude-Ersatz ---------- */
   window.claude={ use: async (name)=>{
-    if(name==="db") return dbApi;
+    if(name==="db") return MODE==="essen"?null:dbApi;
     if(name==="user") return {id:async()=>"me"};
-    if(name==="mcp") return mcpApi;
+    if(name==="mcp") return MODE==="essen"?null:mcpApi;
     if(name==="downloads") return dlApi;
     if(name==="sample") return aiCfg().mode==="off"?null:makeSample();
     return null;
@@ -187,16 +327,35 @@
   /* ---------- Einstellungen „App & Verbindungen“ ---------- */
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  const appLink=()=>location.origin+location.pathname.replace(/index\.html$/,"")+"?essen";
+  function shareHTML(){
+    const st=window.MO_SHARED.status(), me=window.MO_APP?MO_APP.get():{};
+    if(!st.id) return `<h2>Essen gemeinsam nutzen</h2><p class="muted">Teile Einkauf, Wochenplan, Rezepte und Vorrat mit deinem Partner. Er bekommt eine eigene App nur mit dem Essensteil, eure Änderungen gleichen sich gegenseitig ab.</p>
+      <form data-plat-form="share" class="addrow"><input type="email" name="email" required placeholder="Google-Adresse deines Partners" aria-label="Google-Adresse deines Partners" autocomplete="email"><button class="btn primary">Teilen</button></form><p class="muted" data-share-msg aria-live="polite"></p>`;
+    return `<h2>Essen gemeinsam nutzen</h2><p class="muted">✅ Geteilt${me.sharedWith?` mit ${esc(me.sharedWith)}`:""}.${st.err==="reauth"||st.err==="access"?" ⚠️ Der Abgleich braucht eine neue Anmeldung: tippe oben auf „Neu verbinden“.":st.last?` Zuletzt abgeglichen um ${new Date(st.last).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})} Uhr.`:""}</p>
+      <p class="muted">Link für deinen Partner: <code>${esc(appLink())}</code></p>
+      <p><button type="button" class="btn" data-plat="share-copy">Link kopieren</button> <button type="button" class="btn" data-plat="share-sync">Jetzt abgleichen</button></p>
+      <form data-plat-form="share" class="addrow"><input type="email" name="email" placeholder="Weitere Person einladen (Google-Adresse)" aria-label="Weitere Person einladen"><button class="btn">Einladen</button></form><p class="muted" data-share-msg aria-live="polite"></p>`;
+  }
   window.MO_PLATFORM={
+    kitchenSetupHTML(){
+      const t=token(), st=window.MO_SHARED.status();
+      if(st.id&&t) return st.err==="access"?`<div class="mo-kitchen"><p>⚠️ Auf die gemeinsame Liste kann gerade nicht zugegriffen werden.</p><p><button class="btn primary" data-plat="pick">Liste neu auswählen</button></p></div>`:"";
+      return `<div class="mo-kitchen"><h2>Willkommen in der Küche 🍲</h2><p>Hier teilt ihr Einkauf, Wochenplan, Rezepte und Vorrat. So verbindest du dich einmalig:</p>
+        <ol><li>${t?"✅ Mit Google angemeldet":`<button class="btn primary" data-plat="glogin">Mit Google anmelden</button>`}</li>
+        <li>${st.id?"✅ Gemeinsame Liste verbunden":`<button class="btn ${t?"primary":""}" data-plat="pick" ${t?"":"disabled"}>Gemeinsame Liste auswählen</button><br><small class="muted">Wähle die Datei „Mein Ort – Essen (geteilt)“, die mit dir geteilt wurde.</small>`}</li></ol><p class="muted" data-share-msg aria-live="polite"></p></div>`;
+    },
     settingsHTML(){
       const c=aiCfg(), t=token(), con=LS.get("mo-gconnected",false), err=LS.get("mo-gerror",""), pend=LS.get("mo-pending",false);
-      const gstat=!clientId()?"Noch keine Google-Client-ID eingetragen.":t?"✅ Verbunden. Kalender und Abgleich laufen.":con?"⏸️ Anmeldung abgelaufen. Tippe auf „Mit Google verbinden“.":"Nicht verbunden.";
+      const gstat=!clientId()?"Noch keine Google-Client-ID eingetragen.":t?(MODE==="essen"?"✅ Angemeldet. Die gemeinsame Liste wird abgeglichen.":"✅ Verbunden. Kalender und Abgleich laufen."):con?"⏸️ Anmeldung abgelaufen. Tippe auf „Mit Google verbinden“.":"Nicht verbunden.";
       return `<section class="mo-set">
         ${isIOS&&!standalone?`<div class="mo-hint">📲 <strong>Als App installieren:</strong> Tippe in Safari unten auf <strong>Teilen</strong> und dann auf <strong>„Zum Home-Bildschirm“</strong>.</div>`:""}
-        <h2>Google (Kalender & Abgleich)</h2>
+        <h2>${MODE==="essen"?"Google-Anmeldung":"Google (Kalender & Abgleich)"}</h2>
         <p class="muted">${esc(gstat)}${err&&!t?` <small>(${esc(err)})</small>`:""}${pend?" Es gibt Änderungen, die noch nicht abgeglichen sind.":""}</p>
-        <form data-plat-form="gclient" class="addrow"><input type="text" name="cid" value="${esc(clientId())}" placeholder="Google-Client-ID (…apps.googleusercontent.com)" aria-label="Google-Client-ID"><button class="btn">ID speichern</button></form>
+        ${MODE==="essen"?"":`<form data-plat-form="gclient" class="addrow"><input type="text" name="cid" value="${esc(clientId())}" placeholder="Google-Client-ID (…apps.googleusercontent.com)" aria-label="Google-Client-ID"><button class="btn">ID speichern</button></form>`}
         <p><button type="button" class="btn primary" data-plat="glogin">${t?"Neu verbinden":"Mit Google verbinden"}</button> ${con?`<button type="button" class="btn" data-plat="glogout">Trennen</button>`:""}</p>
+        ${MODE==="essen"&&window.MO_SHARED.status().id?`<p><button type="button" class="btn" data-plat="share-sync">Jetzt abgleichen</button> <button type="button" class="btn" data-plat="pick">Andere Liste auswählen</button></p>`:""}
+        ${MODE==="essen"?"":shareHTML()}
         <h2>KI-Funktionen</h2>
         <form data-plat-form="ai" class="mo-ai">
           <label><input type="radio" name="mode" value="off" ${c.mode==="off"?"checked":""}> <span><strong>Aus</strong>: alles manuell, die Eingabeleiste sortiert nach festen Regeln</span></label>
@@ -213,12 +372,18 @@
     const a=b.dataset.plat;
     if(a==="glogin"){ LS.del("mo-gerror"); if(!googleLogin(false)) alert("Bitte zuerst die Google-Client-ID eintragen."); }
     if(a==="glogout"){ LS.del("mo-gtoken"); LS.set("mo-gconnected",false); LS.del("mo-gfile"); location.reload(); }
+    if(a==="share-copy"){ navigator.clipboard&&navigator.clipboard.writeText(appLink()).then(()=>{ b.textContent="Kopiert ✓"; }).catch(()=>{}); }
+    if(a==="share-sync"){ b.textContent="Gleiche ab …"; window.MO_SHARED.sync().then(()=>window.render&&window.render()); }
+    if(a==="pick"){ const m=document.querySelector("[data-share-msg]"); window.MO_SHARED.pick().then(()=>{ if(m) m.textContent="Verbunden ✓ Die Liste wird geladen …"; setTimeout(()=>window.render&&window.render(),1500); }).catch(e=>{ if(m&&e.code!=="cancelled") m.textContent=e.message; }); }
     if(a==="backup"){ const data=localStorage.getItem("meinort-state-v1")||"{}"; dlApi.save({filename:`Mein Ort Sicherung ${new Date().toISOString().slice(0,10)}.json`,data:new Blob([data],{type:"application/json"})}); }
   });
   document.addEventListener("submit",e=>{
     const f=e.target.closest("[data-plat-form]"); if(!f) return; e.preventDefault(); e.stopImmediatePropagation();
     const fd=Object.fromEntries(new FormData(f).entries());
     if(f.dataset.platForm==="gclient"){ LS.set("mo-gclient",(fd.cid||"").trim()); alert("Gespeichert."); window.render&&window.render(); }
+    if(f.dataset.platForm==="share"){ const m=f.parentNode.querySelector("[data-share-msg]"); const email=(fd.email||"").trim(); if(m) m.textContent="Wird geteilt …";
+      window.MO_SHARED.create(email).then(()=>{ if(m) m.textContent=email?`Geteilt ✓ ${email} bekommt eine E-Mail von Google.`:"Geteilt ✓"; window.MO_SHARED.sync(); setTimeout(()=>window.render&&window.render(),800); })
+        .catch(e=>{ if(m) m.textContent=e.code==="needs_reauth"||String(e.message).includes("403")?"Dafür braucht die App eine zusätzliche Erlaubnis. Tippe oben auf „Neu verbinden“ und dann noch einmal auf „Teilen“.":"Das Teilen hat nicht geklappt: "+e.message; }); }
     if(f.dataset.platForm==="ai"){ LS.set("mo-ai",{mode:fd.mode==="off"?"off":"chat"}); location.reload(); }
   },true);
   document.addEventListener("change",e=>{
