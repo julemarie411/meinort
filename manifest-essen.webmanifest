@@ -3,7 +3,7 @@
   "short_name": "Küche",
   "description": "Gemeinsam: Essen planen, einkaufen, kochen.",
   "lang": "de",
-  "start_url": "./?essen#essen",
+  "start_url": "./kueche.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F3D5A0",

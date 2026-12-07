@@ -17,7 +17,7 @@
 try{var mm=h.match(/[#&]state=([^&]+)/);if(mm){var st=JSON.parse(atob(decodeURIComponent(mm[1])));if(st&&st.m)m=st.m;}}catch(e){}
 var full=/[?&]voll\b/.test(q);if(full){try{localStorage.removeItem('mo-mode');}catch(e){}}
 try{localStorage.removeItem('mo-mode');}catch(e){}
-var essen=!full&&(/[?&]essen\b/.test(q)||m==="essen");
+var essen=!!window.MO_FORCE_ESSEN||(!full&&(/[?&]essen\b/.test(q)||m==="essen"));
 window.MO_MODE_EARLY=essen?"essen":"";
 if(essen){
 document.querySelector('link[rel=manifest]').href='manifest-essen.webmanifest';document.querySelector('meta[name=apple-mobile-web-app-title]').content='Küche';document.title='Mein Ort · Küche';

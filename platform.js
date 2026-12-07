@@ -16,7 +16,7 @@
     ? "https://www.googleapis.com/auth/drive.file"
     : "https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file";
   const clientId = () => (LS.get("mo-gclient","") || CFG.googleClientId || "").trim();
-  const redirectUri = () => location.origin + location.pathname.replace(/index\.html$/,"");
+  const redirectUri = () => location.origin + location.pathname.replace(/[^/]*$/,"");
 
   /* ---------- Rückkehr von Google (Token im Hash) ---------- */
   (function readRedirect(){
@@ -31,7 +31,7 @@
     } else {
       LS.set("mo-gerror",p.get("error")||"unbekannt");
     }
-    history.replaceState(null,"",redirectUri()+(m==="essen"?"?essen":"")+"#"+back);
+    history.replaceState(null,"",redirectUri()+(m==="essen"?"kueche.html":"")+"#"+back);
   })();
 
   const token = () => { const t=LS.get("mo-gtoken",null); return t&&t.exp>Date.now()?t.t:null; };
@@ -181,7 +181,7 @@
       let id=SH.id();
       if(!id){ const r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body}); id=(await r.json()).id;
         LS.set("mo-shared-id",id); LS.set("mo-shared-base",data); MO_APP.setMeta({sharedFileId:id}); }
-      if(email){ await gfetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions?sendNotificationEmail=true&emailMessage=${encodeURIComponent("Hier ist unsere gemeinsame Essensliste aus „Mein Ort“. Öffne "+location.origin+location.pathname.replace(/index\.html$/,"")+"?essen und wähle die Datei einmal aus.")}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:"writer",type:"user",emailAddress:email})});
+      if(email){ await gfetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions?sendNotificationEmail=true&emailMessage=${encodeURIComponent("Hier ist unsere gemeinsame Essensliste aus „Mein Ort“. Öffne "+location.origin+location.pathname.replace(/[^/]*$/,"")+"kueche.html und wähle die Datei einmal aus.")}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({role:"writer",type:"user",emailAddress:email})});
         MO_APP.setMeta({sharedWith:email}); }
       return id;
     },
@@ -327,7 +327,7 @@
   /* ---------- Einstellungen „App & Verbindungen“ ---------- */
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent), standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
-  const appLink=()=>location.origin+location.pathname.replace(/index\.html$/,"")+"?essen";
+  const appLink=()=>location.origin+location.pathname.replace(/[^/]*$/,"")+"kueche.html";
   function shareHTML(){
     const st=window.MO_SHARED.status(), me=window.MO_APP?MO_APP.get():{};
     if(!st.id) return `<h2>Essen gemeinsam nutzen</h2><p class="muted">Teile Einkauf, Wochenplan, Rezepte und Vorrat mit deinem Partner. Er bekommt eine eigene App nur mit dem Essensteil, eure Änderungen gleichen sich gegenseitig ab.</p>
