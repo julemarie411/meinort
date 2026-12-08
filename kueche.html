@@ -1782,6 +1782,69 @@ body.evening .rt-tools button{background:#1E4447;color:#F6E7C8;border-color:rgba
 body.evening .rt-preview{background:rgba(255,255,255,.06);color:#F5EBDD;border-color:rgba(231,181,78,.35)}
 body.evening .rt-preview small{color:#E7B54E}
 .refl-q .rt-tools{margin-top:0}
+
+/* Einkauf: Haken = gekauft */
+.scol-buy{flex:0 0 auto;width:24px;height:24px;margin:2px 8px 0 0;border-radius:50%;border:2px solid #356B6B;background:#FFFDF6;cursor:pointer;padding:0;position:relative}
+.scol-buy::after{content:"";position:absolute;inset:-9px}
+.scol-buy:hover,.scol-buy:focus-visible{background:#DDEBD3;border-color:#5E7F44}
+.scol-buy:hover::before,.scol-buy:focus-visible::before{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font:700 14px/1 var(--sans);color:#3F5A30}
+.scol-list li{align-items:flex-start}
+.t-einkauf .list li .scol-buy{margin-top:0}
+body.evening .scol-buy{background:#FFF6EA;border-color:#E7B54E}
+/* Vorrat als schlanke Liste */
+.stock{margin-top:22px}
+.stock-head{display:flex;align-items:center;gap:8px}
+.stock-head h2{margin:0}
+.stock-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 6px}
+.stock-list li{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,248,234,.85);border:1px solid rgba(53,107,107,.22);font-size:14.5px;line-height:1.3;color:#2F4A4B}
+.stock-x{border:0;background:transparent;color:#6B7C78;font-size:16px;line-height:1;width:26px;height:26px;border-radius:50%;cursor:pointer;padding:0}
+.stock-x:hover,.stock-x:focus-visible{background:#F6D5CF;color:#8A2E22}
+.stock-empty{margin:6px 0 0;font-size:14px}
+body.evening .stock-list li{background:rgba(255,255,255,.08);border-color:rgba(231,181,78,.3);color:#F5EBDD}
+body.evening .stock-x{color:#E9DCC8}
+
+/* Nachtmodus: helle Inseln (Kochmodus, helle Kacheln in Dialogen) bekommen wieder dunkle Schrift */
+body.evening :is(.cook,.rate-opt span,.ord-list li){--ink:#2F4A4B;--ink-soft:#465753;--surface:#FFF8EA;--surface-2:#F3E6CF;--line:rgba(47,74,75,.16);color:#2F4A4B}
+body.evening .cook :is(h2,h3,p,li,button,span,label,strong,small,.cook-hint){color:#2F4A4B}
+body.evening .cook .cook-step-n{color:#8F4A2C}
+body.evening .cook .cook-hint{color:#465753}
+body.evening .cook .btn.primary,body.evening .cook .btn.primary *{color:#FFF6EA}
+body.evening .cook .cook-x{color:#2F4A4B}
+.cook .cook-step-n{color:#8F4A2C}
+.cook .cook-hint{color:#465753}
+body.evening .ord-list li :is(span,.iconbtn){color:#2F4A4B}
+body.evening .rate-opt span,body.evening .rate-opt span *{color:#2F4A4B}
+body.evening .catpick .btn[aria-pressed="true"]{color:#2A1E0A}
+body.evening .mp-sugg-t{color:#E7B54E}
+body.evening .day-chk input:checked+span,body.evening :is(.daypick,.days,.wd-pick) input:checked+span{color:#2A1E0A}
+
+body.evening .dpick input:checked + span,body.evening .rtable th,body.evening .wd[aria-pressed="true"],body.evening .ctm,body.evening .ctm *,body.evening .cook-pill,body.evening .cook-pill *{color:#2A1E0A}
+
+body.evening .cook .btn:not(.primary){background:#FFF8EA;color:#2F4A4B;border:1.5px solid rgba(47,74,75,.25)}
+body.evening .cook .btn:not(.primary) *{color:#2F4A4B}
+
+.cooked-ok{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#DDEBD3;color:#2F5A2A;border:1.5px solid #7FA36B;font-weight:700;font-size:15px}
+.cooked-ok.small{padding:4px 10px;font-size:13px}
+body.evening .cooked-ok{background:#DDEBD3;color:#24461F}
+
+.cook-ingref{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#C46D43}
+.cook-ingref:active,.cook-ingref:focus-visible{background:rgba(233,155,101,.25);border-radius:6px}
+.cook-bubble{position:absolute;z-index:5;max-width:80%;padding:10px 16px;border-radius:14px;background:#2F4A4B;color:#FFF6EA;font:700 19px/1.3 var(--sans);box-shadow:0 10px 26px -10px rgba(47,74,75,.6);animation:cookPop .18s ease-out}
+.cook-bubble::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#2F4A4B}
+@keyframes cookPop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+body.evening .cook .cook-bubble{color:#FFF6EA}
+.cook-hint-ing{font-size:13px;color:#465753;margin-top:14px}
+
+.portion-q{margin:12px 0 6px;padding:12px;border-radius:14px;background:rgba(255,248,234,.6);border:1px solid rgba(53,107,107,.18)}
+.portion-q>label:first-child{font-weight:700;display:block;margin-bottom:6px}
+.portion-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.portion-row input{width:72px;text-align:center;font-size:18px;padding:6px}
+.portion-row .muted{font-size:13px}
+body.evening .portion-q{background:rgba(255,255,255,.06);border-color:rgba(231,181,78,.3)}
+
+.pack-h{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;background:rgba(53,107,107,.12);color:#2F4A4B;font-size:12px;font-weight:600;vertical-align:1px}
+body.evening .pack-h{background:rgba(231,181,78,.18);color:#F5EBDD}
+.stock-t{border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;text-align:left}
 .mo-set{margin-bottom:10px}.mo-hint{background:var(--leaf-soft);border-radius:14px;padding:12px 14px;margin:8px 0 4px}
 .mo-ai{display:flex;flex-direction:column;gap:8px}.mo-ai label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.mo-ai input[type=radio]{margin-top:4px}
 dialog.mo-chat{max-width:560px;width:calc(100% - 24px)}.mo-steps{padding-left:20px;margin:0 0 10px}.mo-q{width:100%;min-height:120px;font-size:12px}
@@ -2174,7 +2237,7 @@ function vHeute(){
 
   const shopTile = `<section class="tile t-einkauf">${head("🛒","Einkauf",shop.length,shop.length===1?"Sache":"Sachen")}
     <form class="tile-add" data-form="shop"><input type="text" name="text" placeholder="Milch, Eier…" aria-label="Artikel hinzufügen" required><button class="btn primary small" aria-label="Artikel hinzufügen">+</button></form>
-    ${shop.length?`<ul class="list">${shop.slice(0,MAX).map(i=>`<li><span class="txt"><span aria-hidden="true" title="${shopCatInfo(shopCat(i)).label}">${shopCatInfo(shopCat(i)).ic}</span> ${esc(i.text)}</span><button class="iconbtn" data-act="shop-del" data-id="${i.id}" aria-label="${esc(i.text)} löschen">✕</button></li>`).join("")}</ul>${more(shop.length,"einkauf","Sachen")}`:`<p class="tile-empty">Die Einkaufsliste ist leer.</p>`}
+    ${shop.length?`<ul class="list">${shop.slice(0,MAX).map(i=>`<li><button type="button" class="scol-buy" data-act="shop-del" data-id="${i.id}" aria-label="${esc(i.text)} gekauft" title="Gekauft"></button><span class="txt"><span aria-hidden="true" title="${shopCatInfo(shopCat(i)).label}">${shopCatInfo(shopCat(i)).ic}</span> ${esc(i.text)}</span><button class="iconbtn" data-act="shop-drop" data-id="${i.id}" aria-label="${esc(i.text)} löschen, nicht gekauft" title="Löschen">✕</button></li>`).join("")}</ul>${more(shop.length,"einkauf","Sachen")}`:`<p class="tile-empty">Die Einkaufsliste ist leer.</p>`}
     ${foot("einkauf","Zur Einkaufsliste")}</section>`;
 
   const tp=planFor(new Date())||{room:"",tasks:[]}, tl=cleanEntry(today), tDone=isDayDone(today);
@@ -2524,12 +2587,82 @@ function inPantry(text){
   return parts.length>0 && parts.every(pt=>keys.some(k=>pt===k||(k.length>=2&&pt.endsWith(k))||pt.split(" ").includes(k)));
 }
 function importToShop(pairs){
-  let n=0,s=0;
+  let n=0,s=0; SN_RES={};
   pairs.forEach(([t,from])=>{ const r=addShopItem(t,null,from); if(r.skipped) s++; else n++; });
-  return `${n} ${n===1?"Zutat":"Zutaten"} übernommen`+(s?`, ${s} aus dem Vorrat übersprungen`:"");
+  SN_RES=null; return `${n} ${n===1?"Zutat":"Zutaten"} übernommen`+(s?`, ${s} schon da (Vorrat, Frisches oder „Immer da“)`:"");
 }
+/* Vorrat: gekaufte Sachen, die noch nicht verkocht sind */
+const stockList=()=>{ state.stock=state.stock||[]; return state.stock; };
+function addStock(text,cat){ const p=parseQty(text), key=normName(p.name), L=stockList();
+  const m=L.find(x=>{ const q=parseQty(x.text); return normName(q.name)===key&&q.unit===p.unit; });
+  if(m){ const q=parseQty(m.text); if(q.qty!=null&&p.qty!=null) m.text=fmtQty(q.qty+p.qty,q.unit,q.name); m.added=dkey(); return m; }
+  const it={id:uid(),text:p.qty!=null?fmtQty(p.qty,p.unit,p.name):String(text).trim(),cat:cat||guessCat(p.name),added:dkey()}; L.push(it); return it; }
+/* Was von einer Rezeptzutat noch fehlt, wenn Vorrat und Frisches eingerechnet sind (null = alles da) */
+/* ---------- Einheiten umrechnen (alles in g bzw. ml, 1 ml ≈ 1 g) ---------- */
+const PIECE_G=[[/knoblauch/,5],[/frühlingszwiebel|lauchzwiebel/,20],[/zwiebel|schalotte/,100],[/apfel|äpfel/,150],[/birne/,150],[/banane/,120],[/zitrone|limette/,90],[/orange|mandarine/,170],[/(^|\s)eier?(\s|$)|eier/,60],[/paprika(?!pulver)/,160],[/zucchini/,250],[/aubergine/,300],[/karotte|möhre/,80],[/süßkartoffel/,300],[/kartoffel/,150],[/tomate(?!nmark|n?\s*\()/,100],[/gurke/,400],[/avocado/,200],[/brokkoli/,400],[/blumenkohl/,700],[/champignon/,20],[/lauch|porree/,250],[/ingwer/,30],[/mozzarella/,125],[/feta/,200],[/kohlrabi/,300]];
+function gramsPer(unit,name){ const n=String(name||"").toLowerCase();
+  if(unit==="g"||unit==="ml") return 1;
+  if(unit==="EL") return /öl|butter|margarine/.test(n)?10:/honig|sirup|tomatenmark|senf/.test(n)?20:/mehl|zucker|haferflocken|stärke|kakao/.test(n)?10:15;
+  if(unit==="TL") return /öl/.test(n)?4:5;
+  if(unit==="Prise") return .5;
+  if(unit==="Dose") return /tomatenmark/.test(n)?70:/mais|thunfisch/.test(n)?150:400;
+  if(unit==="Becher") return /sahne|schmand|crème|creme/.test(n)?200:/joghurt|quark/.test(n)?500:200;
+  if(unit==="Glas") return 350; if(unit==="Flasche") return /öl/.test(n)?500:1000; if(unit==="Bund") return 50; if(unit==="Netz") return 1000; if(unit==="Beutel") return 250;
+  if(unit==="Pck"){ const ps=packSizeOf(name); return ps&&ps.unit!=="Pck"?gramsPer(ps.unit,name)*ps.qty:null; }
+  if(!unit||unit==="Stk"){ const hit=PIECE_G.find(([re])=>re.test(n)); return hit?hit[1]:null; }
+  return null; }
+/* Packungsgrößen: eigene Angaben gehen vor, sonst übliche Größen */
+const PACK_DEF=[[/kokosmilch/,"400 ml"],[/hafermilch$|sojamilch$|mandelmilch$|(^|\s)milch$|vollmilch$|frischmilch$/,"1 l"],[/haferflocken/,"500 g"],[/mehl/,"1 kg"],[/zucker/,"1 kg"],[/nudeln|spaghetti|penne|fusilli|farfalle|lasagneplatten|tortellini/,"500 g"],[/basmati|jasmin/,"500 g"],[/reis(?!papier)/,"1 kg"],[/linsen/,"500 g"],[/couscous|bulgur|quinoa|polenta/,"500 g"],[/sahne(?!steif)/,"200 ml"],[/schmand|saure sahne|crème fraîche|creme fraiche/,"200 g"],[/joghurt/,"500 g"],[/quark/,"500 g"],[/butter/,"250 g"],[/frischkäse/,"200 g"],[/geriebener käse|reibekäse|käse gerieben|gouda|emmentaler/,"200 g"],[/feta|hirtenkäse/,"200 g"],[/mozzarella/,"125 g"],[/parmesan/,"100 g"],[/kokosmilch/,"400 ml"],[/passierte tomaten/,"500 g"],[/stückige tomaten|tomaten.*dose|dose.*tomaten/,"400 g"],[/kichererbsen|kidneybohnen|weiße bohnen/,"400 g"],[/tomatenmark/,"200 g"],[/haselnüsse|mandeln|walnüsse|cashew|nüsse/,"200 g"],[/rosinen/,"250 g"],[/honig/,"500 g"],[/gemüsebrühe|brühe/,"500 ml"],[/tofu/,"200 g"],[/hummus/,"200 g"],[/champignons/,"250 g"],[/kirschtomaten|cocktailtomaten/,"250 g"],[/spinat/,"200 g"],[/rucola/,"100 g"]];
+function packSizeOf(name){ const key=normName(parseQty(name).name||name), own=(state.packSizes||{})[key]; const txt=own||((PACK_DEF.find(([re])=>re.test(String(name).toLowerCase()))||[])[1]); if(!txt) return null;
+  const p=parseQty(txt+" x"); return p.qty!=null?{qty:p.qty,unit:p.unit||"Stk",txt,own:!!own}:null; }
+/* Wie viel man tatsächlich kauft: auf ganze Packungen aufrunden */
+function packRound(text){ const p=parseQty(text), ps=packSizeOf(p.name||text); if(!ps) return {text,packs:0};
+  if(p.qty==null) return {text:fmtQty(ps.qty,ps.unit==="Stk"?"":ps.unit,p.name),packs:1,ps};
+  if(/^(Dose|Glas|Pck|Becher|Flasche|Netz|Beutel)$/.test(p.unit)&&p.unit!==ps.unit){ const a=gramsPer(p.unit,p.name); if(a!=null) return {text:fmtQty(p.qty*a,ps.unit==="Stk"?"":ps.unit,p.name),packs:p.qty,ps:{...ps,txt:fmtQty(a,ps.unit,"").trim()}}; return {text,packs:0}; }
+  let need=null; if(p.unit===ps.unit) need=p.qty; else { const a=gramsPer(p.unit,p.name), b=gramsPer(ps.unit,p.name); if(a!=null&&b!=null) need=p.qty*a/b; }
+  if(need==null) return {text,packs:0};
+  const n=Math.max(1,Math.ceil(need/ps.qty-0.02)); return {text:fmtQty(n*ps.qty,ps.unit==="Stk"?"":ps.unit,p.name),packs:n,ps}; }
+/* Menge a (Rezept) gegen Bestand b vergleichen: gibt [benötigt, vorhanden] in derselben Einheit zurück, oder null */
+function sameUnit(p,q){ if(p.qty==null||q.qty==null) return null; if(p.unit===q.unit) return [p.qty,q.qty,1];
+  const a=gramsPer(p.unit,p.name), b=gramsPer(q.unit,q.name); if(a==null||b==null) return null; return [p.qty*a,q.qty*b,b]; }
+function takeFrom(item,p){ /* zieht Menge p vom Bestand ab; true = aufgebraucht */
+  const q=parseQty(item.text), su=sameUnit(p,q); if(!su) return true;
+  const restBase=su[1]-su[0]; if(restBase<=0.001*su[2]) return true;
+  const rest=restBase/su[2]; item.text=fmtQty(Math.round(rest*100)/100,q.unit,q.name); return false; }
+let SN_RES=null; /* während einer Sammel-Übernahme: schon verplante Mengen */
+function stillNeeded(text){ const p=parseQty(text);
+  const src=[...stockList(),...freshHave().filter(f=>f.kind!=="rest")].find(x=>nameHit(x.text,text)); if(!src) return text;
+  const q=parseQty(src.text); const su=sameUnit(p,q); if(!su) return null;
+  const [need,have,f]=su; const pf=need/(p.qty||1); /* Basis je Rezept-Einheit */
+  const avail=have-(SN_RES&&SN_RES[src.id]||0)*f; if(avail<=0.001) return text;
+  if(SN_RES) SN_RES[src.id]=(SN_RES[src.id]||0)+Math.min(avail,need)/f;
+  if(avail>=need-0.001) return null;
+  const restQ=(need-avail)/pf; return fmtQty(p.unit==="g"||p.unit==="ml"?Math.ceil(restQ):Math.ceil(restQ*2)/2,p.unit,p.name); }
+function useStock(r,fac){ const used=[];
+  (r.ingredients||[]).forEach(t=>{ const ing=fac>1?scaleIng(t,fac):t, p=parseQty(ing); const s0=stockList().find(x=>nameHit(x.text,ing)); if(!s0) return; const q=parseQty(s0.text);
+    if(takeFrom(s0,p)) state.stock=stockList().filter(x=>x!==s0);
+    used.push(q.name); });
+  return [...new Set(used)]; }
+function buyShopItem(id){ const it=state.shopping.find(i=>i.id===id); if(!it) return null; markBought(it.from); state.shopping=state.shopping.filter(i=>i.id!==id);
+  const c=shopCat(it), pr=packRound(it.text), txt=pr.text, nm=parseQty(it.text).name, pk=pr.packs?` (${pr.packs} × ${pr.ps.txt})`:"";
+  if(FRESH_CATS.includes(c)){ const f=addFresh(txt,c); return `${nm}${pk} → Frisch zu Hause (${freshLabel(f)})`; }
+  addStock(txt,c); return `${nm}${pk} → Vorrat`; }
+function openPackDialog(id){ const it=state.shopping.find(i=>i.id===id)||stockList().find(i=>i.id===id); if(!it) return; const nm=parseQty(it.text).name, ps=packSizeOf(nm);
+  dlg.innerHTML=`<form data-form="packsize" data-name="${esc(nm)}"><h2>Packungsgröße</h2><p class="muted" style="margin-top:0">Wie groß ist eine Packung <strong>${esc(nm)}</strong>, die du normalerweise kaufst? Beim Abhaken kommt dann die ganze Packung in den Vorrat.</p>
+    <label class="f" for="pk-in">Eine Packung</label><input id="pk-in" name="size" value="${esc(ps?ps.txt:"")}" placeholder="z. B. 500 g, 1 l, 6 Stück" autocomplete="off">
+    <div class="dlg-actions">${ps&&ps.own?`<button type="button" class="btn" data-act="pack-reset" data-name="${esc(nm)}" style="margin-right:auto">Zurücksetzen</button>`:""}<button type="button" class="btn" data-act="dlg-close">Abbrechen</button><button class="btn primary">Speichern</button></div></form>`;
+  dlg.showModal(); $("#pk-in")?.focus(); }
+function openStockEdit(id){ const it=stockList().find(i=>i.id===id); if(!it) return;
+  dlg.innerHTML=`<form data-form="stockedit" data-id="${id}"><h2>Vorrat korrigieren</h2><label class="f" for="st-in">Was ist noch da?</label><input id="st-in" name="text" value="${esc(it.text)}" required autocomplete="off"><p class="muted" style="font-size:13px">z. B. „350 g Haferflocken“ oder „2 Dosen Kokosmilch“.</p>
+    <div class="dlg-actions"><button type="button" class="btn" data-act="pack-of" data-id="${id}" style="margin-right:auto">Packungsgröße</button><button type="button" class="btn" data-act="dlg-close">Abbrechen</button><button class="btn primary">Speichern</button></div></form>`;
+  dlg.showModal(); $("#st-in")?.select(); }
+function stockSection(){ const L=stockList();
+  return `<section class="stock" aria-labelledby="stock-h"><div class="stock-head"><h2 id="stock-h">Vorrat</h2><span class="scat-n">${L.length}</span>${infoBtn("stock")}</div>
+    ${infoText("stock","Was du auf der Einkaufsliste abgehakt hast und noch nicht verkocht ist. Frisches (Obst, Gemüse, Kühlregal) steht stattdessen bei „Frisch zu Hause“. Übernimmst du Zutaten aus Rezepten, rechnet die App den Vorrat ein. Kochst du ein Gericht, zieht sie die Zutaten wieder ab. Tippe auf einen Eintrag, um die Menge zu korrigieren, und auf ×, wenn etwas aufgebraucht ist. Beim Abhaken rundet die App auf ganze Packungen auf. Die Größe stellst du beim Artikel unter „Packungsgröße“ ein.")}
+    ${L.length?`<ul class="stock-list">${L.slice().sort((a,b)=>a.text.localeCompare(b.text,"de")).map(x=>`<li><button type="button" class="stock-t" data-act="stock-edit" data-id="${x.id}" aria-label="${esc(x.text)} korrigieren">${esc(x.text)}</button><button type="button" class="stock-x" data-act="stock-del" data-id="${x.id}" aria-label="${esc(x.text)} ist aufgebraucht" title="Aufgebraucht">×</button></li>`).join("")}</ul>`:`<p class="muted stock-empty">Noch leer. Hake auf der Einkaufsliste ab, was du gekauft hast.</p>`}</section>`; }
 function addShopItem(text,cat,from){
   if(from && inPantry(text)) return {skipped:true};
+  if(from){ const rest=stillNeeded(text); if(rest==null) return {skipped:true}; text=rest; }
   const p=parseQty(text), key=normName(p.name);
   const match=state.shopping.find(i=>{ if(i.done) return false; const q=parseQty(i.text); return normName(q.name)===key && (q.unit===p.unit||q.qty==null||p.qty==null); });
   if(match){
@@ -2624,9 +2757,9 @@ function vEinkauf(){
     const items=open.filter(i=>shopCat(i)===c.k);
     const isOpen=items.length&&shopOpenCats.has(c.k);
     return `<div class="scol sc-${c.k}${isOpen?" is-open":""}${items.length?"":" is-empty"}" role="group" aria-label="${c.label}"><button type="button" class="scol-head" data-act="shop-cat" data-k="${c.k}" aria-expanded="${!!isOpen}" ${items.length?"":"disabled"}><span aria-hidden="true">${c.ic}</span><span class="scol-t">${c.label}</span><span class="scat-n">${items.length}</span>${items.length?`<span class="scol-chev" aria-hidden="true">▾</span>`:""}</button>
-      ${isOpen?`<ul class="scol-list">${items.map(i=>`<li class="${openShop.has(i.id)?"open":""}"><div class="scol-main"><button class="scol-item" data-act="shop-expand" data-id="${i.id}" aria-expanded="${openShop.has(i.id)}">${esc(i.text)}${i.from?`<span class="scol-more" aria-hidden="true">${openShop.has(i.id)?"▴":"▾"}</span>`:""}</button>${openShop.has(i.id)?`<div class="scol-detail">${i.from?`<small>für ${esc(i.from)}</small>`:""}<button class="scol-cat" data-act="shop-move" data-id="${i.id}">Kategorie ändern</button><button class="scol-cat" data-act="shop-topantry" data-id="${i.id}">Hab ich immer da</button><button class="scol-cat" data-act="shop-staple" data-id="${i.id}">Zu Haushalt</button><button class="scol-cat" data-act="shop-drop" data-id="${i.id}">Nicht gekauft, löschen</button></div>`:""}</div><button class="scol-x" data-act="shop-del" data-id="${i.id}" aria-label="${esc(i.text)} löschen" title="Gekauft, löschen">✕</button></li>`).join("")||`<li class="scol-empty">–</li>`}</ul>`:""}</div>`;
+      ${isOpen?`<ul class="scol-list">${items.map(i=>`<li class="${openShop.has(i.id)?"open":""}"><button type="button" class="scol-buy" data-act="shop-del" data-id="${i.id}" aria-label="${esc(i.text)} gekauft" title="Gekauft"></button><div class="scol-main"><button class="scol-item" data-act="shop-expand" data-id="${i.id}" aria-expanded="${openShop.has(i.id)}">${esc(i.text)}${(()=>{ const pr=packRound(i.text); return pr.packs&&pr.text!==i.text&&!/^(Dose|Glas|Pck|Becher|Flasche|Netz|Beutel)$/.test(parseQty(i.text).unit)?`<small class="pack-h">${pr.packs} × ${esc(pr.ps.txt)}</small>`:""; })()}${i.from?`<span class="scol-more" aria-hidden="true">${openShop.has(i.id)?"▴":"▾"}</span>`:""}</button>${openShop.has(i.id)?`<div class="scol-detail">${i.from?`<small>für ${esc(i.from)}</small>`:""}<button class="scol-cat" data-act="shop-move" data-id="${i.id}">Kategorie ändern</button><button class="scol-cat" data-act="pack-of" data-id="${i.id}">Packungsgröße</button><button class="scol-cat" data-act="shop-topantry" data-id="${i.id}">Hab ich immer da</button><button class="scol-cat" data-act="shop-staple" data-id="${i.id}">Zu Haushalt</button></div>`:""}</div><button class="scol-x" data-act="shop-drop" data-id="${i.id}" aria-label="${esc(i.text)} löschen, nicht gekauft" title="Löschen (nicht gekauft)">✕</button></li>`).join("")||`<li class="scol-empty">–</li>`}</ul>`:""}</div>`;
   }).join("");
-  return `<h1 class="h-info">Einkauf ${infoBtn("einkauf")}</h1>${infoText("einkauf","Gekauft? Einfach mit ✕ streichen. Frisches wandert dann nach „Frisch zu Hause“. Tippe auf eine Kategorie, um sie auf- oder zuzuklappen, und auf einen Artikel, um zu sehen, für welche Gerichte er gedacht ist, oder um seine Kategorie zu ändern. Mehrere Sachen auf einmal trennst du mit Komma.")}
+  return `<h1 class="h-info">Einkauf ${infoBtn("einkauf")}</h1>${infoText("einkauf","Gekauft? Hake es mit dem Kreis links ab. Frisches wandert dann nach „Frisch zu Hause“, alles andere in den Vorrat darunter. Mit ✕ löschst du etwas, das du doch nicht kaufst. Tippe auf eine Kategorie, um sie auf- oder zuzuklappen, und auf einen Artikel, um zu sehen, für welche Gerichte er gedacht ist, oder um seine Kategorie zu ändern. Mehrere Sachen auf einmal trennst du mit Komma.")}
   <form class="addrow" data-form="shop">
     <input type="text" name="text" placeholder="Milch, Eier, Äpfel…" aria-label="Artikel" required>
     <select name="cat" aria-label="Kategorie"><option value="auto">Kategorie automatisch</option>${SHOP_CATS.map(c=>`<option value="${c.k}">${c.label}</option>`).join("")}</select>
@@ -2635,10 +2768,11 @@ function vEinkauf(){
   ${open.length?`<div class="shop-tools"><button class="btn small" data-act="shop-export">📄 Liste zu Jule exportieren</button><button class="btn small" data-act="shop-order">🛒 Reihenfolge im Laden</button><button class="btn small" data-act="shop-cat-all">${cols.filter(c=>open.some(i=>shopCat(i)===c.k)).every(c=>shopOpenCats.has(c.k))?"▴ Alle zuklappen":"▾ Alle aufklappen"}</button></div><div id="expres" aria-live="polite"></div>`:""}
   <div class="stable-wrap"><div class="stable" style="--cols:${cols.length}">${colHtml}</div></div>
   ${open.length?(open.length>1?`<p style="margin-top:14px"><button class="btn small danger" data-act="shop-clearall">Ganze Liste löschen</button></p>`:""):`<p class="muted" style="margin-top:12px">Die Liste ist leer. Von der Wochentafel und aus jedem Rezept kannst du Zutaten mit einem Klick hierher übernehmen.</p>`}
+  ${stockSection()}
   ${freshSection()}
   ${staplesSection()}
   ${sauceShelf()}
-  <section class="pantry${pantryOpen?" is-open":""}" aria-labelledby="pantry-h"><div class="pantry-head"><button type="button" class="pantry-toggle" data-act="pantry-toggle" aria-expanded="${pantryOpen}" aria-controls="pantry-body"><h2 id="pantry-h">🏠 Vorrat</h2><span class="scat-n">${(state.pantry||[]).length}</span><span class="scol-chev" aria-hidden="true">▾</span></button>${infoBtn("pantry")}</div>
+  <section class="pantry${pantryOpen?" is-open":""}" aria-labelledby="pantry-h"><div class="pantry-head"><button type="button" class="pantry-toggle" data-act="pantry-toggle" aria-expanded="${pantryOpen}" aria-controls="pantry-body"><h2 id="pantry-h">🫙 Immer da</h2><span class="scat-n">${(state.pantry||[]).length}</span><span class="scol-chev" aria-hidden="true">▾</span></button>${infoBtn("pantry")}</div>
     ${infoText("pantry","Was du immer zu Hause hast und nicht ständig nachkaufst. Diese Zutaten werden übersprungen, wenn du Zutaten aus Rezepten oder von der Wochentafel übernimmst. Selbst eingetippte Artikel landen trotzdem auf der Liste.")}
     <div id="pantry-body" ${pantryOpen?"":"hidden"}>${pantryCabinet()}
     <form class="addrow" data-form="pantry" style="margin-top:4px"><input type="text" name="text" placeholder="Neu ins Schänkchen, z. B. Reis, Sojasauce" aria-label="Zum Vorrat hinzufügen" required><button class="btn primary">Einräumen</button></form></div>
@@ -2689,7 +2823,7 @@ function vRezepte(){
     if(r) return `<p><button class="btn small" data-act="recipe-back">‹ Alle Rezepte</button></p>
       <article class="recipe-detail"><h1>${esc(r.title)}</h1>
       <p class="sub">${r.rating===1?"👍 Gerne wieder · ":r.rating===-1?"👎 Lieber nicht · ":""}${r.cooked?`${r.cooked}× gekocht · `:""}${r.serves?`Für ${esc(r.serves)} · `:""}${(r.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join(" ")}</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="cook-open" data-id="${r.id}">👩‍🍳 Jetzt kochen</button><button class="btn" data-act="recipe-shop" data-id="${r.id}">Zutaten auf die Einkaufsliste</button><button class="btn" data-act="meal-cooked" data-id="${r.id}">🍳 Gekocht</button><button class="btn" data-act="recipe-edit" data-id="${r.id}">Bearbeiten</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="cook-open" data-id="${r.id}">👩‍🍳 Jetzt kochen</button><button class="btn" data-act="recipe-shop" data-id="${r.id}">Zutaten auf die Einkaufsliste</button>${cookedToday(r.id)?cookedBadge():`<button class="btn" data-act="meal-cooked" data-id="${r.id}">🍳 Gekocht</button>`}<button class="btn" data-act="recipe-edit" data-id="${r.id}">Bearbeiten</button></div>
       <h2>Zutaten</h2>${r.ingredients.length?`<ul>${r.ingredients.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:`<p class="muted">Keine Zutaten eingetragen.</p>`}
       <h2>Zubereitung</h2><p class="steps">${esc(r.steps)||'<span class="muted">Noch keine Zubereitung.</span>'}</p></article>`;
     openRecipe=null;
@@ -3523,6 +3657,32 @@ function openFocusPicker(){
 function piaWeekLeft(){ const wr=weekRange(0), now=new Date(); let m=sumMin(jobEntries("pia",wr.from,wr.to)); const r=jobState().running; if(r&&r.job==="pia") m+=runningMin();
   try{ m+=todaysEvents().filter(e=>!e.allDay&&evKind(e)==="pia"&&e.end&&e.end>now).reduce((a,e)=>a+(e.end-Math.max(e.start,now))/60000,0); }catch(e){}
   return Math.max(0,Math.round(JOBS.pia.weekly*60-m)); }
+/* Ein ✕ für jede Anzeige in „Dein Tag“ */
+const dayHideKey=it=>it.key||(it.mealKey==="refl"?"refl":"")||`${it.kind}|${rtPlain(rtFirst(it.title))}${it.kind==="frei"?"|"+it.t:""}`;
+const dayHasX=it=>/ev-x|data-act="(ev-hide|meal-hide|todo-unday|pia-skip|prep-skip)"/.test(it.act||"");
+const dayHideX=it=>dayHasX(it)?"":`<button class="iconbtn ev-x" data-act="day-hide" data-hk="${esc(dayHideKey(it))}" title="Heute ausblenden" aria-label="${esc(rtPlain(rtFirst(it.title)))} heute ausblenden">✕</button>`;
+/* Wie lange ein Rezept insgesamt dauert: Zeiten aus den Schritten (obere Grenze) + Vorbereitung */
+function recipeMinutes(r){ if(!r) return 0; if(Number(r.time)>0) return Number(r.time);
+  let sum=0, m; const txt=String(r.steps||""); COOK_TIME_RE.lastIndex=0;
+  while((m=COOK_TIME_RE.exec(txt))){ const a=parseFloat(String(m[2]||m[1]).replace(",",".")); const u=m[3].toLowerCase(); sum+=/^st/.test(u)?a*60:/^se/.test(u)?a/60:a; }
+  const prep=10+Math.min(15,(r.ingredients||[]).length);
+  return Math.round((sum+prep)/5)*5; }
+const fmtDur=n=>n>=60?`${Math.floor(n/60)} Std.${n%60?" "+(n%60)+" Min.":""}`:`${n} Min.`;
+/* Essen so legen, dass Kochen + Essen nicht mit Terminen (inkl. Weg) kollidieren */
+function fitMeal(key,s0,e0,ck,busy,nowMin){
+  const hit=(a,b)=>busy.find(([x,y])=>a<y&&x<b);
+  if(!hit(s0-ck,e0)) return null;
+  const dur=e0-s0, lim={fr:[6*60,11*60],mi:[10*60+30,16*60],ab:[16*60,22*60]}[key]||[0,24*60];
+  // 1) früher: Essen endet vor dem Termin
+  let e=e0; for(let n=0;n<8;n++){ const c=hit(e-dur-ck,e); if(!c) break; e=c[0]; }
+  if(!hit(e-dur-ck,e)&&e-dur-ck>=Math.max(lim[0],nowMin)&&e<=e0) return [e-dur,e,"früher, wegen Termin"];
+  // 2) kürzer essen (mind. 25 Min.) und trotzdem vorher fertig
+  if(dur>25){ const e2=e, s2=e2-25; if(!hit(s2-ck,e2)&&s2-ck>=Math.max(lim[0],nowMin)) return [s2,e2,"kurz, wegen Termin"]; }
+  // 3) später: nach dem Termin (inkl. Rückweg)
+  let st=s0; for(let n=0;n<8;n++){ const c=hit(st-ck,st+dur); if(!c) break; st=c[1]+ck; }
+  if(!hit(st-ck,st+dur)&&st+dur<=lim[1]) return [st,st+dur,"später, wegen Termin"];
+  return [s0,e0,"⚠ überschneidet sich mit einem Termin"];
+}
 /* Tagesplan berechnen */
 function buildDay(){
   const now=new Date(), today=dkey(), nowMin=now.getHours()*60+now.getMinutes(), cfg=planCfg(), ts=todayState();
@@ -3533,20 +3693,23 @@ function buildDay(){
     if(k==="uni"){ const u=uniParts(e.title); title=u.name; meta=[u.meta,u.note].filter(Boolean).join(" · "); }
     const s=e.start.getHours()*60+e.start.getMinutes(), en=e.end?e.end.getHours()*60+e.end.getMinutes():s+60;
     const away=(k==="uni"||k==="baby"||k==="pia"||!!e.loc);
-    if(!/carsharing|reservierung/i.test(e.title)) busy.push([s-buf-(away?travel:0),en+buf]);
-    items.push({t:hm(e.start),end:e.end?hm(e.end):"",kind:k,title,meta:away&&travel&&s>nowMin?[meta,`${travel} Min. Weg einplanen`].filter(Boolean).join(" · "):meta,past:e.end&&e.end<now,fixed:true,act:`<button class="iconbtn ev-x" data-act="ev-hide" data-key="${esc(evKey(e,today))}" title="Aus „Dein Tag“ entfernen" aria-label="${esc(title)} aus Dein Tag entfernen">✕</button>`}); });
+    if(!/carsharing|reservierung/i.test(e.title)) busy.push([s-buf-(away?travel:0),en+buf+(away?travel:0)]);
+    items.push({t:hm(e.start),end:e.end?hm(e.end):"",kind:k,title,meta:away&&travel&&s>nowMin?[meta,`${travel} Min. Weg · los um ${fromMin(s-travel)}`].filter(Boolean).join(" · "):meta,past:e.end&&e.end<now,fixed:true,act:`<button class="iconbtn ev-x" data-act="ev-hide" data-key="${esc(evKey(e,today))}" title="Aus „Dein Tag“ entfernen" aria-label="${esc(title)} aus Dein Tag entfernen">✕</button>`}); });
   // feste Aufgaben
   const nowHM0=hm(now), undo=t=>`<button class="iconbtn" data-act="todo-toggle" data-id="${t.id}" title="Doch nicht erledigt" aria-label="${esc(t.text)} wieder öffnen">↩</button>`;
   state.todos.filter(t=>t.done&&t.doneAt===today).forEach(t=>{ const tt=t.at||t.doneTime||nowHM0; items.push({t:tt,end:t.at?fromMin(toMin(t.at)+(Number(t.dur)||30)):"",kind:"aufgabe",title:t.text,meta:"erledigt",done:true,act:undo(t)}); });
   (state.studyPlans||[]).forEach(sp=>sp.steps.filter(x=>x.done&&x.doneAt===today).forEach(x=>items.push({t:x.doneTime||nowHM0,kind:"lernen",title:`Lernen: ${x.text}`,meta:`${sp.title} · erledigt`,done:true})));
   state.todos.filter(t=>!t.done&&t.at&&(t.day===today)).forEach(t=>{ const s=toMin(t.at), d=Number(t.dur)||30; busy.push([s,s+d]);
-    items.push({t:t.at,end:fromMin(s+d),kind:"aufgabe",todoId:t.id,title:t.text,meta:"📌 fest geplant",pinned:true,past:s+d<nowMin,act:`<button class="btn small" data-act="todo-toggle" data-id="${t.id}">Erledigt</button><button class="iconbtn ev-x" data-act="todo-unday" data-id="${t.id}" title="Heute nicht, zurück in die Liste" aria-label="${esc(t.text)} aus heute entfernen">✕</button>`}); });
+    items.push({t:t.at,end:fromMin(s+d),kind:"aufgabe",todoId:t.id,title:t.text,meta:"📌 fest geplant",pinned:true,past:s+d<nowMin,act:`<button class="btn small" data-act="todo-toggle" data-id="${t.id}">Erledigt</button><button class="iconbtn ev-x" data-act="todo-unday" data-id="${t.id}" title="Auf morgen verschieben" aria-label="${esc(t.text)} auf morgen verschieben">✕</button>`}); });
   const rc=remCfg(); const slotT={morgen:rc.morningAt||"07:30",mittag:"12:30",abend:rc.eveningAt||"20:00"};
   routinesFor(now).forEach(r=>{ const t=slotT[r.slot]; if(!t) return; const dn=routineComplete(r);
     items.push({t,kind:"routine",title:r.name,meta:dn?"erledigt":"",done:dn,act:`<button class="btn small ${dn?"":"primary"}" data-act="rout-done" data-r="${r.id}" data-k="${today}">${dn?"✓":"Erledigt"}</button>`}); });
-  mealsForDay(now).map(m0=>{ const at=(ts.mealAt||{})[m0.key]; if(at==null) return m0; const du=((ts.mealDur||{})[m0.key])||(toMin(m0.end)-toMin(m0.t)); return {...m0,t:fromMin(at),end:fromMin(at+du),moved:true}; }).forEach(m=>{ const s0=toMin(m.t), e0=toMin(m.end), ck=m.key==="mi"?cook:0, dn=!!(m.rec&&cookedToday(m.rec.id));
-    items.push({t:m.t,end:m.end,kind:"essen",mealKey:m.key,title:m.title,meta:(m.moved?"↕ ":"")+m.label+(ck&&!dn?` · ab ${fromMin(s0-ck)} kochen`:""),done:dn,past:!dn&&e0<=nowMin,
-      act:`${m.rec?`<button class="btn small" data-act="recipe-goto" data-id="${m.rec.id}">Rezept</button>`:""}${m.key==="mi"&&m.rec&&!dn?`<button class="btn small primary" data-act="meal-cooked" data-id="${m.rec.id}">Gekocht</button>`:""}<button class="iconbtn ev-x" data-act="meal-hide" data-key="${m.key}" title="Heute nicht" aria-label="${esc(m.title)} heute entfernen">✕</button>`});
+  mealsForDay(now).map(m0=>{ const at=(ts.mealAt||{})[m0.key]; if(at==null) return m0; const du=((ts.mealDur||{})[m0.key])||(toMin(m0.end)-toMin(m0.t)); return {...m0,t:fromMin(at),end:fromMin(at+du),moved:true}; }).forEach(m=>{ let s0=toMin(m.t), e0=toMin(m.end); const dn=!!(m.rec&&cookedToday(m.rec.id));
+    const ck=m.key==="mi"?Math.max(cook,m.rec?recipeMinutes(m.rec):0):(m.key==="ab"&&m.rec?recipeMinutes(m.rec):0);
+    let note="";
+    if(!m.moved&&!dn&&e0>nowMin){ const fit=fitMeal(m.key,s0,e0,ck,busy,nowMin); if(fit){ s0=fit[0]; e0=fit[1]; note=fit[2]; m={...m,t:fromMin(s0),end:fromMin(e0)}; } }
+    items.push({t:m.t,end:m.end,kind:"essen",mealKey:m.key,title:m.title,meta:(m.moved?"↕ ":"")+m.label+(ck&&!dn?` · ab ${fromMin(s0-ck)} kochen (${fmtDur(ck)})`:"")+(note?` · ${note}`:""),done:dn,past:!dn&&e0<=nowMin,
+      act:`${m.rec?`<button class="btn small" data-act="recipe-goto" data-id="${m.rec.id}">Rezept</button>`:""}${m.key==="mi"&&m.rec?(dn?cookedBadge(1):`<button class="btn small primary" data-act="meal-cooked" data-id="${m.rec.id}">Gekocht</button>`):""}<button class="iconbtn ev-x" data-act="meal-hide" data-key="${m.key}" title="Heute nicht" aria-label="${esc(m.title)} heute entfernen">✕</button>`});
     if(!dn) busy.push([s0-ck,e0]); });
   // Selbstreflexion sonntags
   if(now.getDay()===0){ const rk=reflWeekKey(), re=reflEntry(rk), dn=!!(re&&re.saved), ma=ts.mealAt||{};
@@ -3555,11 +3718,13 @@ function buildDay(){
       act:dn?`<a class="btn small" href="#reflexion" data-act="refl-open" data-k="${rk}">Ansehen</a>`:`<a class="btn small primary" href="#reflexion" data-act="refl-open" data-k="${rk}">${re?"Weiter":"Ausfüllen"}</a>`});
     if(!dn) busy.push([st,st+du]); }
   // Frühstück für morgen am Vorabend vorbereiten
-  { const tm=new Date(now); tm.setDate(tm.getDate()+1); const fr=mealsForDay(tm).find(m=>m.key==="fr");
+  { const tm=new Date(now); tm.setDate(tm.getDate()+1); let fr=mealsForDay(tm).find(m=>m.key==="fr"), carried=false;
+    if(ts.prepSkip) fr=null;
+    if((!fr||!fr.rec||!needsPrep(fr.rec))&&state.prepCarry&&state.prepCarry.day===today){ const rc=state.recipes.find(x=>x.id===state.prepCarry.rec); if(rc){ fr={rec:rc}; carried=true; } }
     if(fr&&fr.rec&&needsPrep(fr.rec)){ const ab=items.find(i=>i.mealKey==="ab"); const ma=ts.mealAt||{};
       const st=ma.prep!=null?ma.prep:(ab&&ab.end?toMin(ab.end):19*60+30), du=(ts.mealDur||{}).prep||15, dn=!!ts.prepDone;
-      items.push({t:fromMin(st),end:fromMin(st+du),kind:"essen",mealKey:"prep",title:`Frühstück vorbereiten: ${fr.rec.title}`,meta:(ma.prep!=null?"↕ ":"")+"Für morgen früh",done:dn,past:!dn&&st+du<=nowMin,
-        act:`<button class="btn small" data-act="recipe-goto" data-id="${fr.rec.id}">Rezept</button>${dn?`<button class="iconbtn" data-act="prep-done" title="Doch nicht erledigt" aria-label="Vorbereitung wieder öffnen">↩</button>`:`<button class="btn small primary" data-act="prep-done">Erledigt</button>`}`});
+      items.push({t:fromMin(st),end:fromMin(st+du),kind:"essen",mealKey:"prep",title:`Frühstück vorbereiten: ${fr.rec.title}`,meta:(ma.prep!=null?"↕ ":"")+(carried?"Von gestern verschoben · für morgen früh":"Für morgen früh"),done:dn,past:!dn&&st+du<=nowMin,
+        act:`<button class="btn small" data-act="recipe-goto" data-id="${fr.rec.id}">Rezept</button>${dn?`<button class="iconbtn" data-act="prep-done" title="Doch nicht erledigt" aria-label="Vorbereitung wieder öffnen">↩</button>`:`<button class="btn small primary" data-act="prep-done">Erledigt</button><button class="iconbtn ev-x" data-act="prep-skip" data-id="${fr.rec.id}" title="Morgen vorbereiten" aria-label="Vorbereitung auf morgen verschieben">✕</button>`}`});
       if(!dn) busy.push([st,st+du]); } }
   // Warteschlange
   const tp=planFor(now)||{room:""}, roomDone=isDayDone(today);
@@ -3568,7 +3733,7 @@ function buildDay(){
   const otherDay=state.todos.filter(t=>!t.done&&!t.at&&t.day&&t.day<=today&&!ts.focus.includes(t.id)).sort((a,b)=>prioRank(a)-prioRank(b));
   const dl=upcomingDeadlines().find(d=>d.days<=(minimal||energy==="wenig"?3:28));
   const queue=[];
-  const rmX=t=>`<button class="iconbtn ev-x" data-act="todo-unday" data-id="${t.id}" title="Heute nicht, zurück in die Liste" aria-label="${esc(t.text)} aus heute entfernen">✕</button>`;
+  const rmX=t=>`<button class="iconbtn ev-x" data-act="todo-unday" data-id="${t.id}" title="Auf morgen verschieben" aria-label="${esc(t.text)} auf morgen verschieben">✕</button>`;
   focus.slice(0,minimal?2:3).forEach(t=>queue.push({key:"f_"+t.id,kind:"aufgabe",min:Number(t.dur)||45,title:t.text,meta:`Heute wichtig · ${CATS[catOf(t)].label}`,act:`<button class="btn small" data-act="todo-toggle" data-id="${t.id}">Erledigt</button>${rmX(t)}`}));
   if(!minimal) otherDay.forEach(t=>queue.push({key:"t_"+t.id,kind:"aufgabe",min:Number(t.dur)||30,title:t.text,meta:`${CATS[catOf(t)].label}${t.day<today?" · von "+dayLabel(t.day).replace("überfällig","früher"):""}`,act:`<button class="btn small" data-act="todo-toggle" data-id="${t.id}">Erledigt</button>${rmX(t)}`}));
   const sp=activePlans()[0];
@@ -3585,6 +3750,7 @@ function buildDay(){
         queue.push({key,kind:"pia",min:len,title:"Prevent Infect: Arbeitsblock",meta:`noch ${fmtH(left)} diese Woche`,
           act:`${run&&run.job==="pia"?`<button class="btn small" data-act="job-stop">Stopp</button>`:`<button class="btn small primary" data-act="job-start" data-job="pia">▶ Start</button>`}<button class="iconbtn ev-x" data-act="pia-skip" data-key="${key}" title="Heute nicht" aria-label="Arbeitsblock heute entfernen">✕</button>`}); } } }
   if(ts.order&&ts.order.length){ const ix=new Map(ts.order.map((k,i)=>[k,i])); const base=queue.map((q,i)=>[q,ix.has(q.key)?ix.get(q.key):ts.order.length+i]); base.sort((a,b)=>a[1]-b[1]); queue.splice(0,queue.length,...base.map(x=>x[0])); }
+  { const hid=ts.hidden||[]; for(let i=queue.length-1;i>=0;i--) if(hid.includes(queue[i].key)) queue.splice(i,1); }
   queue.forEach(q=>{ q.min+=Number(ts.extra[q.key]||0); });
   const fixAt=ts.fixAt||{};
   queue.filter(q=>fixAt[q.key]).forEach(q=>{ const f=fixAt[q.key]; busy.push([f.s,f.e]); items.push({...q,t:fromMin(f.s),end:fromMin(f.e),planned:true,fixedT:true,past:f.e<=nowMin,meta:"🕒 "+(q.meta||"")}); });
@@ -3598,6 +3764,7 @@ function buildDay(){
     queue.forEach((q,qi)=>{ if(placed.has(qi)) return; if(ts.notBefore[q.key]&&b<=ts.notBefore[q.key]) return; const st=Math.max(c,ts.notBefore[q.key]||0); const len=Math.min(q.min,b-st); if(len>=Math.min(q.min,30)){ items.push({...q,t:fromMin(st),end:fromMin(st+len),planned:true,past:st+len<=nowMin}); placed.add(qi); c=st+len+5; } });
     if(b-c>=60) items.push({t:fromMin(c),end:fromMin(b),kind:"frei",title:"Freie Zeit",meta:"Zeit für dich"}); });
   const unplaced=queue.filter((q,qi)=>!placed.has(qi));
+  { const hid=ts.hidden||[]; for(let i=items.length-1;i>=0;i--) if(hid.includes(dayHideKey(items[i]))) items.splice(i,1); }
   items.sort((a,b)=>a.t.localeCompare(b.t)||(a.kind==="frei")-(b.kind==="frei"));
   const nowHM=hm(now);
   const curIdx=items.findIndex(it=>!it.done&&it.kind!=="frei"&&it.t<=nowHM&&it.end&&it.end>nowHM);
@@ -3621,7 +3788,7 @@ function dayCard(){
   const canDrag=it=>(it.planned||it.mealKey)&&!it.fixedT&&!it.past&&!isDone(it);
   const tEdit=it=>isDone(it)?"":it.mealKey?`data-type="meal" data-key="${it.mealKey}"`:it.todoId?`data-type="todo" data-key="${it.todoId}"`:it.planned?`data-type="plan" data-key="${esc(it.key)}"`:"";
   const tCell=it=>{ const a=tEdit(it), inner=`${esc(it.t)}${it.end?`<small>${esc(it.end)}</small>`:""}`; return a?`<button type="button" class="day-t day-t-btn" data-act="day-time" ${a} data-s="${esc(it.t)}" data-e="${esc(it.end||"")}" data-title="${esc(it.title)}" aria-label="Uhrzeit von ${esc(it.title)} ändern, jetzt ${esc(it.t)}" title="Uhrzeit ändern">${inner}</button>`:`<span class="day-t">${inner}</span>`; };
-  const row=(it,i)=>`<li class="day-it k-${it.kind}${isDone(it)?" done":it.past?" past":""}${i===D.curIdx?" now":i===D.nextIdx&&D.curIdx<0?" next":""}${canDrag(it)?" dnd":""}" data-s="${esc(it.t)}" data-e="${esc(it.end||"")}"${canDrag(it)?(it.mealKey?` data-meal="${it.mealKey}"`:` data-qkey="${esc(it.key)}"`):""}>${canDrag(it)?`<button type="button" class="day-grip" aria-label="${esc(it.title)} verschieben (Pfeiltasten hoch/runter)" title="Ziehen zum Verschieben">⠿</button>`:""}${tCell(it)}<span class="day-dot" aria-hidden="true">${isDone(it)?"✓":KIND_IC[it.kind]||""}</span><span class="day-main"><strong>${it.href?`<a class="day-link" href="${it.href}" ${it.hrefAct||""}>${rtInline(rtFirst(it.title))}</a>`:rtInline(rtFirst(it.title))}</strong>${it.meta?`<small>${esc(it.meta)}</small>`:""}</span><span class="day-act">${isDone(it)?(it.done?it.act||"":""):ctl(it)+(it.act||"")}</span></li>`;
+  const row=(it,i)=>`<li class="day-it k-${it.kind}${isDone(it)?" done":it.past?" past":""}${i===D.curIdx?" now":i===D.nextIdx&&D.curIdx<0?" next":""}${canDrag(it)?" dnd":""}" data-s="${esc(it.t)}" data-e="${esc(it.end||"")}"${canDrag(it)?(it.mealKey?` data-meal="${it.mealKey}"`:` data-qkey="${esc(it.key)}"`):""}>${canDrag(it)?`<button type="button" class="day-grip" aria-label="${esc(it.title)} verschieben (Pfeiltasten hoch/runter)" title="Ziehen zum Verschieben">⠿</button>`:""}${tCell(it)}<span class="day-dot" aria-hidden="true">${isDone(it)?"✓":KIND_IC[it.kind]||""}</span><span class="day-main"><strong>${it.href?`<a class="day-link" href="${it.href}" ${it.hrefAct||""}>${rtInline(rtFirst(it.title))}</a>`:rtInline(rtFirst(it.title))}</strong>${it.meta?`<small>${esc(it.meta)}</small>`:""}</span><span class="day-act">${isDone(it)?(it.done?it.act||"":""):ctl(it)+(it.act||"")}${dayHideX(it)}</span></li>`;
   const chips=[...D.unplaced.filter(q=>q.kind!=="pia").map(q=>q.kind==="haushalt"?`<button class="chip-b" data-act="clean-done" data-k="${today}">🧹 ${esc(q.title)} · erledigt?</button>`:q.kind==="aufgabe"?`<a href="#aufgaben">📝 ${esc(q.title)}</a>`:`<a href="#uni">📚 ${esc(q.title)}</a>`),
     ...(D.tp.room&&D.roomDone?[`<span class="ok">🧹 ${esc(D.tp.room)} ✓</span>`]:[])];
   const head=`<header class="day-head"><h2>☀️ Dein Tag</h2><button class="btn small ${nowMode?"primary":""}" data-act="now-mode" aria-pressed="${nowMode}">${nowMode?"Ganzer Tag":"⏱ Jetzt"}</button>${CAL.mcp&&CAL.updatedAt?`<button class="iconbtn" data-act="cal-refresh" aria-label="Kalender aktualisieren" title="Kalender aktualisieren">↻</button>`:""}</header>`;
@@ -3634,6 +3801,7 @@ function dayCard(){
     ${dayQuickAdd()}
     ${D.allDay.length?`<div class="day-allday">${D.allDay.map(e=>`<span>${esc(e.title)}<button class="ev-x-s" data-act="ev-hide" data-key="${esc(evKey(e,today))}" aria-label="${esc(e.title)} ausblenden" title="Ausblenden">✕</button></span>`).join("")}</div>`:""}
     ${((state.hiddenMeals||{})[today]||[]).length?`<p class="day-note">${((state.hiddenMeals||{})[today]||[]).map(k=>MEAL_T[k].label).join(", ")} heute entfernt. <button class="linkbtn" data-act="meal-unhide">Wieder einblenden</button></p>`:""}
+    ${((D.ts&&D.ts.hidden)||[]).length||(D.ts&&D.ts.prepSkip)?`<p class="day-note">${((D.ts.hidden||[]).length+(D.ts.prepSkip?1:0))} ${((D.ts.hidden||[]).length+(D.ts.prepSkip?1:0))===1?"Eintrag":"Einträge"} heute ausgeblendet. <button class="linkbtn" data-act="day-unhide">Wieder einblenden</button></p>`:""}
     ${hiddenToday()?`<p class="day-note">${hiddenToday()} ${hiddenToday()===1?"Termin":"Termine"} für heute ausgeblendet. <button class="linkbtn" data-act="ev-unhide">Wieder einblenden</button></p>`:""}
     ${status}
     ${D.items.length?`<ol class="day-list">${D.items.map(row).join("")}</ol>`:`<p class="tile-empty">Heute stehen keine Termine an.</p>`}
@@ -3951,8 +4119,7 @@ function useFresh(r,fac){
   const used=[];
   (r.ingredients||[]).forEach(t=>{ const ing=fac>1?scaleIng(t,fac):t, p=parseQty(ing);
     const f=freshHave().find(x=>x.kind!=="rest"&&nameHit(x.text,ing)); if(!f) return; const q=parseQty(f.text);
-    if(q.qty!=null&&p.qty!=null&&q.unit===p.unit&&q.qty-p.qty>0.001) f.text=fmtQty(q.qty-p.qty,q.unit,q.name);
-    else state.fresh=freshList().filter(x=>x!==f);
+    if(takeFrom(f,p)) state.fresh=freshList().filter(x=>x!==f);
     used.push(q.name); });
   return [...new Set(used)];
 }
@@ -4067,14 +4234,30 @@ function openFreshDialog(){
   if(!dlg.open) dlg.showModal(); $("#fresh-n")?.focus();
 }
 const cookedToday=id=>((state.cookedLog||{})[dkey()]||[]).includes(id);
-function openCooked(id){
+/* Grünes „Gekocht ✓“ statt Knopf, sobald einer von beiden es eingetragen hat */
+const cookedBadge=(small)=>`<span class="cooked-ok${small?" small":""}" role="status">✓ Gekocht</span>`;
+/* Portionen: Basis aus „Für …“ im Rezept, bei Frühstück/Snack/Abendbrot-Optionen für 3 Tage */
+const servesN=r=>{ const m=String(r&&r.serves||"").match(/\d+(?:[.,]\d+)?/); return m?parseFloat(m[0].replace(",",".")):2; };
+function plannedDays(r){ const e=(state.extraMeals||{})[dkey(mondayOf(0))]||{}; return [...(e.fr||[]),...(e.sn||[]),...(e.ab||[])].some(x=>x&&x.r===r.id)?3:1; }
+/* Menge schön runden */
+function niceQty(q,unit){ if(unit==="g"||unit==="ml"){ return q>=500?Math.round(q/25)*25:q>=100?Math.round(q/10)*10:q>=20?Math.round(q/5)*5:Math.max(1,Math.round(q)); }
+  if(/prise|msp|spritzer/i.test(unit||"")) return Math.max(1,Math.round(q));
+  if(!unit||/stück|stk|scheibe|dose|glas|packung|bund|zehe/i.test(unit)) return Math.max(.5,Math.round(q*2)/2);
+  return Math.max(.25,Math.round(q*4)/4); }
+function scaleRecipe(r,f){ r.ingredients=(r.ingredients||[]).map(t=>{ const p=parseQty(t); if(p.qty==null) return t; return fmtQty(niceQty(p.qty*f,p.unit),p.unit,p.name); }); }
+async function openCooked(id){
   const r=state.recipes.find(x=>x.id===id); if(!r) return;
-  const used=freshHave().filter(f=>f.kind!=="rest"&&(r.ingredients||[]).some(i=>nameHit(f.text,i))).map(f=>parseQty(f.text).name);
+  if(!cookedToday(id)&&window.MO_SHARED&&MO_SHARED.active&&MO_SHARED.active()){ try{ await MO_SHARED.sync(); }catch(e){} }
+  if(cookedToday(id)){ render(); toast(`${r.title} ist heute schon als gekocht eingetragen`); return; }
+  const used=[...freshHave().filter(f=>f.kind!=="rest"),...stockList()].filter(f=>(r.ingredients||[]).some(i=>nameHit(f.text,i))).map(f=>parseQty(f.text).name);
   dlg.innerHTML=`<form method="dialog" data-form="cooked" data-id="${r.id}"><h2>🍳 ${esc(r.title)}</h2>
     <p style="margin:0 0 8px">Wie war's?</p>
     <div class="rate-row" role="radiogroup" aria-label="Bewertung">${[[1,"👍","Gerne wieder"],[0,"😐","Okay"],[-1,"👎","Lieber nicht mehr"]].map(([v,ic,l])=>`<label class="rate-opt"><input type="radio" name="rate" value="${v}" ${r.rating===v?"checked":""}><span><b>${ic}</b>${l}</span></label>`).join("")}</div>
+    ${(()=>{ const days=plannedDays(r), base=servesN(r), pl=base*days; return `<div class="portion-q"><label for="cooked-por">Für wie viele Portionen hat es gereicht?</label>
+      <div class="portion-row"><button type="button" class="btn small" data-act="por-step" data-d="-1" aria-label="Eine Portion weniger">−</button><input id="cooked-por" type="number" name="portions" min="0.5" step="0.5" inputmode="decimal" value="${pl}" data-planned="${pl}"><button type="button" class="btn small" data-act="por-step" data-d="1" aria-label="Eine Portion mehr">+</button><span class="muted">geplant: ${fmtN(pl)}${days>1?` (${fmtN(base)} × ${days} Tage)`:""}</span></div>
+      <label class="chk-line"><input type="checkbox" class="check" name="adjust" checked> Mengen im Rezept anpassen, wenn es mehr oder weniger war, damit es nächstes Mal genau für ${fmtN(pl)} Portionen reicht</label></div>`; })()}
     <label class="chk-line"><input type="checkbox" class="check" name="rest"> Es sind Reste übrig (halten etwa 2 Tage)</label>
-    <p class="muted" style="font-size:13px">${used.length?`Wird aus „Frisch zu Hause“ abgezogen: ${esc(used.join(", "))}.`:"Aus „Frisch zu Hause“ wird nichts abgezogen."}${r.cooked?` Bisher ${r.cooked}× gekocht.`:""}</p>
+    <p class="muted" style="font-size:13px">${used.length?`Wird aus Vorrat und „Frisch zu Hause“ abgezogen: ${esc([...new Set(used)].join(", "))}.`:"Aus Vorrat und „Frisch zu Hause“ wird nichts abgezogen."}${r.cooked?` Bisher ${r.cooked}× gekocht.`:""}</p>
     <div class="dlg-actions"><button type="button" class="btn" data-act="dlg-close">Abbrechen</button><button class="btn primary">Speichern</button></div></form>`;
   dlg.showModal();
 }
@@ -4331,7 +4514,7 @@ function markBought(from){ if(!from) return; state.bought=state.bought||{}; from
 function cookedInWeek(id,wk){ const L=state.cookedLog||{}; for(let i=0;i<7;i++){ if((L[addDaysK(wk,i)]||[]).includes(id)) return true; } return false; }
 function uncookedDishes(wk,upto){
   const a=state.meals[wk]||[], bought=state.bought||{}, dis=(state.mealDismiss||{})[wk]||[], out=[];
-  a.forEach((sl,i)=>{ const k=addDaysK(wk,i); if(!sl||!sl.r||k>=upto) return; const rec=state.recipes.find(x=>x.id===sl.r); if(!rec) return;
+  a.forEach((sl,i)=>{ const k=addDaysK(wk,i); if(!sl||!sl.r) return; if(k>=upto&&!(k===dkey()&&((state.hiddenMeals||{})[k]||[]).includes("mi"))) return; const rec=state.recipes.find(x=>x.id===sl.r); if(!rec) return;
     if(dis.includes(rec.id)||cookedInWeek(rec.id,wk)) return;
     const b=bought[rec.title]; out.push({i,k,rec,bought:!!(b&&b>=addDaysK(wk,-7)&&b<=addDaysK(wk,6))}); });
   return out;
@@ -4437,14 +4620,37 @@ function cookOpen(id){ const r=state.recipes.find(x=>x.id===id); if(!r) return;
   COOK.steps=cookSplit(r.steps); unlockAudio();
   const el=$("#cook"); el.hidden=false; document.body.classList.add("cooking"); cookRender(); cookWake(true); setTimeout(()=>el.querySelector(".cook-nav .btn.primary")?.focus(),50); }
 function cookClose(){ $("#cook").hidden=true; document.body.classList.remove("cooking"); cookWake(false); if(!COOK.timers.length) COOK.id=null; cookPill(); }
+/* Zutaten im Schritt antippbar machen: zeigt kurz die Menge */
+function cookLinkIngs(step,r){
+  const ings=(r.ingredients||[]).map((t,k)=>{ const p=parseQty(t); const words=String(p.name||t).split(/[\s,()\/]+/).map(w=>w.replace(/[^A-Za-zÄÖÜäöüß-]/g,"")).filter(w=>(w.length>=3||/^öl$/i.test(w))&&!/^(und|oder|frisch|frische|frischer|gehackt|gerieben|geriebener|klein|kleine|große|grosse|rote|roter|gelbe|grüne|weiße|optional|etwas|nach|geschmack|zum|zur|für|ca|scheibe|scheiben|stück|stücke|dose|dosen|glas|gläser|packung|packungen|pck|bund|becher|prise|handvoll|tasse|tassen|liter|blatt|blätter|zehe|zehen|stange|stangen|tl|el)$/i.test(w));
+    return {k,t,keys:words.map(normName).filter(x=>x.length>=3||x==="öl"||x==="ol")}; }).filter(x=>x.keys.length);
+  if(!ings.length) return esc(step);
+  const used=new Set();
+  return String(step).split(/([A-Za-zÄÖÜäöüß-]+)/).map((tok,j)=>{ if(j%2===0) return esc(tok);
+    const nk=normName(tok); if(nk.length<3&&nk!=="ol") return esc(tok);
+    const score=k=>k===nk?3:(nk.length>=3&&k.endsWith(nk)&&k.length>nk.length)?2:(nk.length>=5&&k.startsWith(nk)&&/^(zeh|zehe|zehen|stang|stange|blatt|blatter|blätter)$/.test(k.slice(nk.length)))?2:(k.length>=4&&nk.endsWith(k))?1+k.length/100:0;
+    let hit=null, best=0; ings.forEach(x=>x.keys.forEach(k=>{ const sc=score(k); if(sc>best){ best=sc; hit=x; } }));
+    if(!hit) return esc(tok);
+    return `<button type="button" class="cook-ingref" data-act="cook-ing" data-k="${hit.k}" aria-label="${esc(tok)}: ${esc(hit.t)}">${esc(tok)}</button>`; }).join("");
+}
+function cookShowIng(btn){
+  const r=state.recipes.find(x=>x.id===COOK.id); if(!r) return; const t=r.ingredients[Number(btn.dataset.k)]; if(!t) return;
+  document.querySelectorAll(".cook-bubble").forEach(e=>e.remove());
+  const host=$("#cook"), b=document.createElement("div"); b.className="cook-bubble"; b.setAttribute("role","status"); b.textContent=t; host.appendChild(b);
+  const rb=btn.getBoundingClientRect(), rh=host.getBoundingClientRect(); const w=b.offsetWidth;
+  b.style.left=Math.round(Math.max(10,Math.min(rb.left+rb.width/2-w/2-rh.left,rh.width-w-10)))+"px";
+  b.style.top=Math.round(rb.bottom-rh.top+8)+"px";
+  clearTimeout(cookShowIng._t); cookShowIng._t=setTimeout(()=>b.remove(),3500);
+}
+document.addEventListener("click",e=>{ if(!e.target.closest(".cook-ingref")) document.querySelectorAll(".cook-bubble").forEach(x=>x.remove()); },true);
 function cookRender(){
   const el=$("#cook"); if(el.hidden) return; const r=state.recipes.find(x=>x.id===COOK.id); if(!r){ cookClose(); return; }
   const n=COOK.steps.length, total=n+2, i=COOK.step; let body="";
-  if(i===0){ body=`<p class="cook-step-n">Bereitstellen</p><p class="cook-hint">${r.serves?`Für ${esc(r.serves)}. `:""}Hak ab, was schon bereitsteht.</p>
+  if(i===0){ body=`<p class="cook-step-n">Bereitstellen</p><p class="cook-hint">${r.serves?`Für ${esc(r.serves)}. `:""}Hak ab, was schon bereitsteht. In den Schritten zeigt ein Tipp auf eine unterstrichene Zutat ihre Menge.</p>
     ${r.ingredients.length?`<ul class="cook-ing">${r.ingredients.map((x,k)=>`<li><button type="button" data-act="cook-tick" data-k="${k}" aria-pressed="${COOK.ticked.has(k)}">${esc(x)}</button></li>`).join("")}</ul>`:`<p class="cook-hint">Keine Zutaten eingetragen.</p>`}`; }
   else if(i<=n){ const st=COOK.steps[i-1], tt=cookTimesIn(st,r,COOK.steps[i-2]);
-    body=`<p class="cook-step-n">Schritt ${i} von ${n}</p><p class="cook-step">${esc(st)}</p>${tt.length?`<div class="cook-tbtns">${tt.map(t=>{ const on=COOK.timers.some(x=>x.key===`${i}|${t.label}|${t.what}`); return `<button type="button" class="cook-tbtn" data-act="cook-timer" data-min="${t.min}" data-label="${esc(t.label)}" data-what="${esc(t.what)}" data-key="${esc(`${i}|${t.label}|${t.what}`)}" ${on?"disabled":""}>⏱ ${esc(t.label)}${t.what?` <small>${esc(t.what)}</small>`:""}${on?" <small>läuft</small>":""}</button>`; }).join("")}</div>`:""}`; }
-  else { body=`<div class="cook-done-ic" aria-hidden="true">🍽️</div><p class="cook-step">Fertig! Guten Appetit.</p><p class="cook-hint">Wenn du magst, trag es als gekocht ein. Dann weiß die Wochentafel Bescheid.</p><div><button class="btn primary" data-act="cook-cooked" data-id="${r.id}">🍳 Als gekocht eintragen</button></div>`; }
+    body=`<p class="cook-step-n">Schritt ${i} von ${n}</p><p class="cook-step">${cookLinkIngs(st,r)}</p>${tt.length?`<div class="cook-tbtns">${tt.map(t=>{ const on=COOK.timers.some(x=>x.key===`${i}|${t.label}|${t.what}`); return `<button type="button" class="cook-tbtn" data-act="cook-timer" data-min="${t.min}" data-label="${esc(t.label)}" data-what="${esc(t.what)}" data-key="${esc(`${i}|${t.label}|${t.what}`)}" ${on?"disabled":""}>⏱ ${esc(t.label)}${t.what?` <small>${esc(t.what)}</small>`:""}${on?" <small>läuft</small>":""}</button>`; }).join("")}</div>`:""}`; }
+  else { body=`<div class="cook-done-ic" aria-hidden="true">🍽️</div><p class="cook-step">Fertig! Guten Appetit.</p><p class="cook-hint">Wenn du magst, trag es als gekocht ein. Dann weiß die Wochentafel Bescheid.</p><div>${cookedToday(r.id)?cookedBadge():`<button class="btn primary" data-act="cook-cooked" data-id="${r.id}">🍳 Als gekocht eintragen</button>`}</div>`; }
   el.innerHTML=`<div class="cook-top"><h2>${esc(r.title)}</h2><button type="button" class="cook-x" data-act="cook-close" aria-label="Kochmodus schließen">✕</button></div>
     <p class="cook-wake">${COOK.wake?"☀️ Der Bildschirm bleibt an, solange der Kochmodus offen ist.":"wakeLock" in navigator?"":"Dein Gerät lässt den Bildschirm hier evtl. ausgehen."}</p>
     <div class="cook-dots" aria-hidden="true">${[...Array(total)].map((_,k)=>`<i class="${k===i?"on":k<i?"past":""}"></i>`).join("")}</div>
@@ -4538,9 +4744,10 @@ function describeShared(L,M){
     (M.household||[]).forEach(x=>{ const o=a.get(x.id); if(o&&o.have&&!x.have) miss.push(x.name); if(o&&!o.have&&x.have) back.push(x.name); });
     if(miss.length) out.push(["🏠",`Fehlt im Haushalt: ${list(miss)}`]); if(back.length) out.push(["🏠",`Wieder da im Haushalt: ${list(back)}`]); }
   { const a=byId(L.sharedTodos), b=byId(M.sharedTodos), add=[], del=[], done=[], nm=x=>rtPlain(rtFirst(x.text));
-    b.forEach((x,id)=>{ const o=a.get(id); if(!o) add.push(nm(x)); else if(x.done&&!o.done) done.push(nm(x)); }); a.forEach((x,id)=>{ if(!b.has(id)) del.push(nm(x)); });
-    const lab=((M.sharedCats||L.sharedCats||[])[0]||{}).label||"Liste";
+    const chg=[]; b.forEach((x,id)=>{ const o=a.get(id); if(!o) add.push(nm(x)); else { if(x.done&&!o.done) done.push(nm(x)); if(x.text!==o.text) chg.push(nm(x)); } }); a.forEach((x,id)=>{ if(!b.has(id)) del.push(nm(x)); });
+    const lab=((M.sharedCats||L.sharedCats||[])[0]||{}).label||"Liste"; if(chg.length) out.push(["📝",`${lab}: geändert ${list(chg)}`]);
     if(add.length) out.push(["📝",`${lab}: neu ${list(add)}`]); if(done.length) out.push(["📝",`${lab}: erledigt ${list(done)}`]); if(del.length) out.push(["📝",`${lab}: gelöscht ${list(del)}`]); }
+  { const a=byId(L.stock), b=byId(M.stock), add=[]; b.forEach((x,id)=>{ if(!a.has(id)) add.push(parseQty(x.text).name); }); if(add.length) out.push(["🧺",`Gekauft: ${list(add)}`]); }
   // Vorrat, Frisch zu Hause, Regelmäßig
   { const a=new Set(L.pantry||[]), b=new Set(M.pantry||[]), add=[...b].filter(x=>!a.has(x)), del=[...a].filter(x=>!b.has(x));
     if(add.length||del.length) out.push(["🫙",`Vorrat: ${[add.length?"+ "+list(add):"",del.length?"− "+list(del):""].filter(Boolean).join(" · ")}`]); }
@@ -4595,7 +4802,7 @@ function openSauceDialog(){
   dlg.showModal(); $("#sauce-n")?.focus();
 }
 /* ---------- Gemeinsamer Essensteil ---------- */
-const SHARED_KEYS=["household","householdV","sauces","shopping","shopOrder","staples","meals","extraMeals","hiddenMeals","mealLeft","mealDismiss","carried","recipes","pantry","fresh","cookedLog","bought","shelfCustom"];
+const SHARED_KEYS=["household","householdV","sauces","shopping","shopOrder","staples","meals","extraMeals","hiddenMeals","mealLeft","mealDismiss","carried","recipes","pantry","fresh","cookedLog","bought","shelfCustom","stock","packSizes"];
 /* Geteilte Aufgabenlisten (z. B. Camper) laufen als eigene Teile über die gemeinsame Datei */
 const sharedCatKeys=()=>(state.customCats||[]).filter(c=>c&&c.shared).map(c=>c.k);
 function sharedVirtual(){ const ks=new Set(sharedCatKeys()); return {sharedCats:(state.customCats||[]).filter(c=>c&&c.shared),sharedTodos:(state.todos||[]).filter(t=>ks.has(t.cat))}; }
@@ -4634,7 +4841,7 @@ function vListenEssen(){
   return `<h1>Listen</h1>`+ks.filter(k=>CATS[k]).map(k=>{ const c=CATS[k], L=(state.todos||[]).filter(t=>t.cat===k).sort((a,b)=>(a.done-b.done)||((a.created||0)-(b.created||0))), open=L.filter(t=>!t.done).length;
     return `<section class="tpanel tp-${k} is-open shared-list"><header class="tile-head"><div class="tp-toggle" style="cursor:default"><span class="tile-ic" aria-hidden="true">${catIc(c.ic)}</span><h3>${esc(c.label)}</h3>${open?`<span class="tile-count">${open} offen</span>`:""}</div></header>
       <form class="tpanel-add" data-form="todo" data-cat="${k}"><input type="hidden" name="cat" value="${k}"><input type="text" name="text" placeholder="Neue Aufgabe…" aria-label="Neue Aufgabe für ${esc(c.label)}" required><button class="btn primary small">Hinzufügen</button></form>
-      ${L.length?`<ul class="list">${L.map(t=>`<li class="${t.done?"done":""}"><span class="txt"><span class="rt">${rtBlock(t.text)}</span>${t.done?` <span class="tag">erledigt</span>`:""}</span><button class="iconbtn" data-act="todo-del" data-id="${t.id}" aria-label="${esc(rtPlain(rtFirst(t.text)))} löschen" title="Löschen">✕</button></li>`).join("")}</ul>`:`<p class="tile-empty">Noch nichts auf der Liste.</p>`}</section>`; }).join("");
+      ${L.length?`<ul class="list">${L.map(t=>`<li class="${t.done?"done":""}"><span class="txt"><span class="rt">${rtBlock(t.text)}</span>${t.done?` <span class="tag">erledigt</span>`:""}</span><button class="iconbtn rt-edit" data-act="todo-edit" data-id="${t.id}" aria-label="${esc(rtPlain(rtFirst(t.text)))} bearbeiten" title="Bearbeiten">✎</button><button class="iconbtn" data-act="todo-del" data-id="${t.id}" aria-label="${esc(rtPlain(rtFirst(t.text)))} löschen" title="Löschen">✕</button></li>`).join("")}</ul>`:`<p class="tile-empty">Noch nichts auf der Liste.</p>`}</section>`; }).join("");
 }
 function vMehrEssen(){ return `<h1>Einstellungen</h1><h2>Dein Name</h2><p class="muted">Damit steht in den Meldungen der anderen Person, wer etwas geändert hat.</p><form data-form="name" class="addrow"><input type="text" name="name" value="${esc(state.name||"")}" placeholder="Dein Vorname" aria-label="Dein Vorname" autocomplete="given-name"><button class="btn primary">Speichern</button></form>${window.MO_PLATFORM?MO_PLATFORM.settingsHTML():""}<p class="muted" style="margin-top:18px">Das ist die Küchen-Version von „Mein Ort“: Essen, Einkauf und Rezepte, gemeinsam abgeglichen.</p>`; }
 /* ---------- Selbstreflexion ---------- */
@@ -4888,7 +5095,7 @@ function dayMoveMeal(li){
   const all=[...li.parentNode.querySelectorAll(".day-it")], i=all.indexOf(li), prev=all[i-1], next=all[i+1];
   const s0=toMin(li.dataset.s), du=Math.max(15,toMin(li.dataset.e||li.dataset.s)-s0||30), now=new Date(), nowM=Math.ceil((now.getHours()*60+now.getMinutes())/5)*5;
   let at;
-  const ck=li.dataset.meal==="mi"?(Number(planCfg().cook)||0):0;
+  const mr=(mealsForDay(new Date()).find(x=>x.key===li.dataset.meal)||{}).rec; const ck=li.dataset.meal==="mi"?Math.max(Number(planCfg().cook)||0,mr?recipeMinutes(mr):0):(li.dataset.meal==="ab"&&mr?recipeMinutes(mr):0);
   if(prev){ const pe=prev.dataset.e?toMin(prev.dataset.e):toMin(prev.dataset.s)+30; at=pe+ck; }
   else if(next) at=toMin(next.dataset.s)-du; else at=s0;
   at=Math.max(nowM+ck,Math.round(at/5)*5); at=Math.min(at,23*60+30);
@@ -5096,8 +5303,8 @@ document.addEventListener("click",e=>{
     case "cat-edit": openCatDialog(b.dataset.k); break;
     case "cat-del": if(arm(b)){ const k=b.dataset.k; const n=state.todos.filter(t=>t.cat===k).length; state.todos.forEach(t=>{ if(t.cat===k) t.cat="privat"; }); state.customCats=(state.customCats||[]).filter(c=>c.k!==k); dlg.close(); commit(); toast(n?`Liste gelöscht, ${n} Aufgaben sind jetzt bei Privat`:"Liste gelöscht"); } break;
     case "night-toggle": { const on=!isEvening(); state.nightOv=on===autoEvening()?null:{k:dkey(),on}; commit(); break; }
-    case "todo-unday": { const t=state.todos.find(x=>x.id===id); if(!t) break; t.day=""; t.at=""; const ts=todayState(); ts.focus=(ts.focus||[]).filter(x=>x!==id); delete ts.extra["f_"+id]; delete ts.extra["t_"+id]; commit(); toast(`Zurück in ${CATS[catOf(t)].label}-Aufgaben`); break; }
-    case "meal-hide": { const k=dkey(); state.hiddenMeals=state.hiddenMeals||{}; Object.keys(state.hiddenMeals).forEach(x=>{ if(x<addDaysK(k,-14)) delete state.hiddenMeals[x]; }); const L=state.hiddenMeals[k]=state.hiddenMeals[k]||[]; if(!L.includes(b.dataset.key)) L.push(b.dataset.key); commit(); toast(`${MEAL_T[b.dataset.key].label} heute entfernt`); break; }
+    case "todo-unday": { const t=state.todos.find(x=>x.id===id); if(!t) break; t.day=addDaysK(dkey(),1); t.at=""; const ts=todayState(); ts.focus=(ts.focus||[]).filter(x=>x!==id); delete ts.extra["f_"+id]; delete ts.extra["t_"+id]; commit(); toast("Auf morgen verschoben"); break; }
+    case "meal-hide": { const k=dkey(); state.hiddenMeals=state.hiddenMeals||{}; Object.keys(state.hiddenMeals).forEach(x=>{ if(x<addDaysK(k,-14)) delete state.hiddenMeals[x]; }); const L=state.hiddenMeals[k]=state.hiddenMeals[k]||[]; if(!L.includes(b.dataset.key)) L.push(b.dataset.key); commit(); toast(b.dataset.key==="mi"?"Steht jetzt unter „nicht gekocht“":`${MEAL_T[b.dataset.key].label} heute entfernt`); break; }
     case "meal-unhide": { delete (state.hiddenMeals||{})[dkey()]; commit(); break; }
     case "unc-bought": { const r=state.recipes.find(x=>x.id===id); if(r){ state.bought=state.bought||{}; state.bought[r.title]=dkey(); commit(); toast("Kommt nächste Woche wieder auf die Tafel"); } break; }
     case "unc-cooked": { state.cookedLog=state.cookedLog||{}; const L=state.cookedLog[b.dataset.k]=state.cookedLog[b.dataset.k]||[]; if(!L.includes(id)) L.push(id); commit(); toast("Als gekocht vermerkt"); break; }
@@ -5116,6 +5323,7 @@ document.addEventListener("click",e=>{
     case "cook-timer": { unlockAudio(); const m=Number(b.dataset.min)||1; COOK.timers.push({key:b.dataset.key,label:b.dataset.label,what:b.dataset.what,end:Date.now()+m*60000,left:0,fin:false}); cookRender(); toast(`Timer läuft: ${b.dataset.label}`); break; }
     case "cook-tpause": { const t=COOK.timers[Number(b.dataset.k)]; if(t){ if(t.end){ t.left=Math.max(0,t.end-Date.now()); t.end=0; } else { t.end=Date.now()+t.left; } } $("#cooktimers").innerHTML=cookTimersHTML(); break; }
     case "cook-tdel": { COOK.timers.splice(Number(b.dataset.k),1); cookRender(); cookPill(); if(!COOK.timers.length&&$("#cook").hidden) COOK.id=null; break; }
+    case "cook-ing": cookShowIng(b); break;
     case "cook-cooked": { cookClose(); COOK.timers=[]; COOK.id=null; cookPill(); openCooked(b.dataset.id); break; }
     case "shelf-del": { const key=b.dataset.shelf, L=key==="sauces"?sauces():key==="household"?household():freshList(), x=L.find(y=>y.id===id); if(!x) break;
       if(x.have===false&&x.shopId) state.shopping=state.shopping.filter(i=>!(i.id===x.shopId&&!i.done));
@@ -5133,6 +5341,9 @@ document.addEventListener("click",e=>{
     case "refl-pdf": reflPDF(b.dataset.k); break;
     case "refl-del": { if(armAsk(b,"Löschen?")){ state.reflections=reflAll().filter(x=>x.k!==b.dataset.k); commit(); toast("Reflexion gelöscht"); } break; }
     case "day-time": openDayTime(b); break;
+    case "prep-skip": { const ts=todayState(); ts.prepSkip=true; state.prepCarry={rec:b.dataset.id,day:addDaysK(dkey(),1)}; commit(); toast("Vorbereiten ist für morgen eingeplant"); break; }
+    case "day-hide": { const ts=todayState(); ts.hidden=[...new Set([...(ts.hidden||[]),b.dataset.hk])]; commit(); toast("Für heute ausgeblendet"); break; }
+    case "day-unhide": { const ts=todayState(); ts.hidden=[]; ts.prepSkip=false; commit(); break; }
     case "prep-done": { const ts=todayState(); ts.prepDone=!ts.prepDone; commit(); if(ts.prepDone) toast("Frühstück für morgen ist vorbereitet ✓"); break; }
     case "day-time-reset": { const ts=todayState(), k=b.dataset.key, t=b.dataset.type;
       if(t==="meal"){ if(ts.mealAt) delete ts.mealAt[k]; if(ts.mealDur) delete ts.mealDur[k]; }
@@ -5164,11 +5375,11 @@ document.addEventListener("click",e=>{
       let pool=state.recipes.filter(r=>!used.has(r.id)&&r.rating!==-1&&!extraGroupOf(r)).map(r=>r.id);
       a.forEach((s,i)=>{ if(s) return; if(!pool.length) pool=state.recipes.filter(r=>!extraGroupOf(r)).map(r=>r.id); if(!pool.length) return; const j=Math.floor(Math.random()*pool.length); a[i]={r:pool.splice(j,1)[0]}; });
       state.meals[mealWeekKey()]=a; commit(); toast("Tafel gefüllt"); break;}
-    case "meal-shop": {let n=0, sk=0;
+    case "meal-shop": {let n=0, sk=0; SN_RES={};
       const ex=extraSlots();
       [...mealSlots().filter(s=>!(s&&s.carried)).map(s=>[s,1]),...[...ex.fr,...ex.sn,...ex.ab].map(s=>[s,3])].forEach(([s,fac])=>{ const r=s&&s.r&&state.recipes.find(x=>x.id===s.r); if(!r) return;
         r.ingredients.forEach(t=>{ const res=addShopItem(fac>1?scaleIng(t,fac):t,null,r.title); if(res.skipped) sk++; else n++; }); });
-      commit(); toast(`${n} ${n===1?"Zutat":"Zutaten"} übernommen`+(sk?`, ${sk} aus dem Vorrat übersprungen`:"")); break;}
+      SN_RES=null; commit(); toast(`${n} ${n===1?"Zutat":"Zutaten"} übernommen`+(sk?`, ${sk} schon da`:"")); break;}
     case "wish-del": state.wishlist=(state.wishlist||[]).filter(w=>w.id!==id); commit(); break;
     case "cap-mic": if(DICT){ if(DICT.active()) DICT.stop().catch(()=>{}); else DICT.start().catch(e=>{ if(e&&e.code==="not_granted"){ toast("Mikrofon ist f\u00fcr diese App ausgeschaltet"); } else if(e&&e.code==="unavailable"){ DICT=null; render(); } }); } break;
     case "cap-undo": if(lastCapture){ restoreSnap(lastCapture); lastCapture=null; capSugg=null; commit(); document.querySelectorAll(".cap-res").forEach(x=>x.innerHTML=""); toast("R\u00fcckg\u00e4ngig gemacht"); } break;
@@ -5200,6 +5411,7 @@ document.addEventListener("click",e=>{
     case "plan-longer": { const ts=todayState(); ts.extra[b.dataset.key]=(Number(ts.extra[b.dataset.key])||0)+15; commit(); toast("15 Min. l\u00e4nger, Rest des Tages neu geplant"); break; }
     case "todo-edit": openTextEdit("todo",id); break;
     case "note-edit": openTextEdit("note",id); break;
+    case "por-step": { const i=$("#cooked-por"); if(i){ const v=Math.max(.5,(parseFloat(i.value)||0)+Number(b.dataset.d)); i.value=v; } break; }
     case "pia-skip": { const ts=todayState(); ts.piaSkip=[...(ts.piaSkip||[]),b.dataset.key]; commit(); toast("Arbeitsblock für heute entfernt"); break; }
     case "plan-later": { const ts=todayState(); ts.notBefore[b.dataset.key]=Number(b.dataset.t)||0; commit(); toast("Sp\u00e4ter eingeplant"); break; }
     case "note-filter": noteFilter=b.dataset.f; render(); break;
@@ -5254,7 +5466,11 @@ document.addEventListener("click",e=>{
       state.shopping=state.shopping.filter(x=>x.id!==id); commit(); toast(`${name} ist jetzt im Vorrat`); break;}
     case "shop-move": openShopCatDialog(id); break;
     case "shop-setcat": {const i=find(state.shopping); if(i){ i.cat=b.dataset.c; } dlg.close(); commit(); toast(`Verschoben nach ${shopCatInfo(b.dataset.c).label}`); break;}
-    case "shop-del": { const it=state.shopping.find(i=>i.id===id); if(it) markBought(it.from); state.shopping=state.shopping.filter(i=>i.id!==id); if(it&&FRESH_CATS.includes(shopCat(it))){ const f=addFresh(it.text,shopCat(it)); commit(); toast(`${parseQty(it.text).name} → Frisch zu Hause (${freshLabel(f)})`); } else commit(); break; }
+    case "shop-del": { const msg=buyShopItem(id); commit(); if(msg) toast(msg); break; }
+    case "pack-of": openPackDialog(id); break;
+    case "pack-reset": { const k=normName(b.dataset.name); if(state.packSizes) delete state.packSizes[k]; dlg.close(); commit(); toast("Packungsgröße zurückgesetzt"); break; }
+    case "stock-edit": openStockEdit(id); break;
+    case "stock-del": state.stock=stockList().filter(x=>x.id!==id); commit(); toast("Aus dem Vorrat genommen"); break;
     case "shop-clear": state.shopping=state.shopping.filter(i=>!i.done); commit(); break;
     case "recipe-new": openRecipeDialog(); break;
     case "recipe-open": if(currentView()!=="rezepte"){ pendingRecipe=id; location.hash="rezepte"; } else { openRecipe=id; render(); window.scrollTo(0,0); } break;
@@ -5344,10 +5560,13 @@ document.addEventListener("submit",e=>{
       { const pf=f.querySelector('[name=photo]'); if(pf&&pf.files&&pf.files[0]) attachVoucherPhoto(v,pf.files[0]); } $('[data-form="voucher"] [name=shop]')?.focus(); toast("Gutschein gespeichert"); break; }
     case "fresh": { const kind=fd.kind==="rest"?"rest":"frisch"; const man=fd.days!==""&&fd.days!=null&&!isNaN(Number(fd.days))?Math.max(0,Math.round(Number(fd.days))):null; let n=0; fd.text.split(",").map(x=>x.trim()).filter(Boolean).forEach(t=>{ const it=addFresh(kind==="rest"&&!/^reste?\b/i.test(t)?`Reste: ${t}`:t,guessCat(t)==="sonst"?"kuehl":guessCat(t),kind,man!=null?man:kind==="rest"?2:null); if(man!=null&&it){ it.until=addDaysK(dkey(),man); if(kind!=="rest"){ state.shelfCustom=state.shelfCustom||{}; state.shelfCustom[normName(parseQty(t).name)]=man; } } n++; }); commit(); if(dlg.open) openFreshDialog(); else $('[data-form="fresh"] [name=text]')?.focus(); break; }
     case "staple": { const ev=Number(fd.every)||7; fd.text.split(",").map(x=>x.trim()).filter(Boolean).forEach(t=>staples().push({id:uid(),text:t,every:ev,next:addDaysK(dkey(),ev)})); commit(); toast("Gespeichert. Kommt automatisch wieder auf die Liste"); break; }
-    case "cooked": { const r=state.recipes.find(x=>x.id===f.dataset.id); if(!r) break; r.cooked=(r.cooked||0)+1; r.lastCooked=dkey(); if(fd.rate!=null&&fd.rate!=="") r.rating=Number(fd.rate);
-      const used=useFresh(r,1); if(fd.rest) addFresh(`Reste: ${r.title}`,"kuehl","rest",2);
+    case "cooked": { const r=state.recipes.find(x=>x.id===f.dataset.id); if(!r) break; if(cookedToday(r.id)){ dlg.close(); render(); toast("Ist schon als gekocht eingetragen"); break; }
+      const days=plannedDays(r), pl=servesN(r)*days, act=parseFloat(String(fd.portions||"").replace(",","."));
+      let adj="";
+      const doAdj=()=>{ if(fd.adjust&&act>0&&Math.abs(act-pl)>0.01){ const fct=Math.min(4,Math.max(.25,pl/act)); scaleRecipe(r,fct); r.yieldLog=(r.yieldLog||[]).concat([{k:dkey(),planned:pl,actual:act,f:Math.round(fct*100)/100}]).slice(-10); adj=` Mengen im Rezept ×${fmtN(Math.round(fct*100)/100)} angepasst.`; } }; r.cooked=(r.cooked||0)+1; r.lastCooked=dkey(); if(fd.rate!=null&&fd.rate!=="") r.rating=Number(fd.rate);
+      const used=[...useFresh(r,days),...useStock(r,days)]; doAdj(); if(fd.rest) addFresh(`Reste: ${r.title}`,"kuehl","rest",2);
       state.cookedLog=state.cookedLog||{}; const L=state.cookedLog[dkey()]=state.cookedLog[dkey()]||[]; if(!L.includes(r.id)) L.push(r.id);
-      dlg.close(); commit(); toast(used.length?`Guten Appetit! ${used.length} frische Zutaten abgezogen`:"Guten Appetit!"); break; }
+      dlg.close(); commit(); toast((used.length?`Guten Appetit! ${used.length} ${used.length===1?"Zutat":"Zutaten"} aus Vorrat und Frischem abgezogen.`:"Guten Appetit!")+adj); break; }
     case "jobcfg": { const c=jobCfg(); c.baby.rate=Math.max(0,Number(fd.rate)||0); c.baby.rates=parseRates(fd.rates); c.baby.monthly=Math.max(0,Number(fd.monthly)||0); c.pia.weekly=Math.max(0,Number(fd.weekly)||0); dlg.close(); commit(); toast("Gespeichert"); break; }
     case "away": { if(fd.to<fd.from){ toast("Das Ende liegt vor dem Anfang"); break; } state.away=state.away||[]; state.away.push({id:uid(),from:fd.from,to:fd.to,label:(fd.label||"").trim()}); dlg.close(); commit(); toast("Abwesenheit gespeichert \u2708\ufe0f"); break; }
     case "distribute": { let n=0; (distPreview||[]).forEach((x,i)=>{ if(fd["d_"+i]){ const t=state.todos.find(y=>y.id===x.id); if(t){ t.day=x.k; t.at=""; n++; } } }); distPreview=null; dlg.close(); commit(); toast(`${n} Aufgaben verteilt`); break; }
@@ -5357,6 +5576,8 @@ document.addEventListener("submit",e=>{
     case "packlist": { const l=packLists().find(x=>x.id===f.dataset.id); if(l){ l.name=(fd.name||"").trim()||l.name; l.kw=(fd.kw||"").trim(); l.items=String(fd.items||"").split("\n").map(x=>x.trim()).filter(Boolean); commit(); toast("Packliste gespeichert"); } break; }
     case "focus": { const ids=state.todos.filter(t=>fd["f_"+t.id]).map(t=>t.id); if(ids.length>3){ toast("Bitte h\u00f6chstens drei ausw\u00e4hlen"); break; } todayState().focus=ids; dlg.close(); commit(); break; }
     case "plancfg": state.planCfg={endAt:fd.endAt||DEF_PLAN.endAt,buffer:Math.max(0,Number(fd.buffer)||0),travel:Math.max(0,Number(fd.travel)||0),cook:Math.max(0,Number(fd.cook)||0)}; commit(); toast("Tagesplanung gespeichert"); break;
+    case "packsize": { const t=(fd.size||"").trim(), k=normName(f.dataset.name); state.packSizes=state.packSizes||{}; if(!t) delete state.packSizes[k]; else { const p=parseQty(t.replace(/\s*(stück|stk)\.?$/i," Stk")+" x"); if(p.qty==null){ toast("Bitte mit Zahl, z. B. 500 g"); break; } state.packSizes[k]=fmtQty(p.qty,p.unit,"").trim(); } dlg.close(); commit(); toast(t?`Packung ${f.dataset.name}: ${state.packSizes[k]}`:"Packungsgröße entfernt"); break; }
+    case "stockedit": { const it=stockList().find(x=>x.id===f.dataset.id), t=(fd.text||"").trim(); if(it&&t){ const p=parseQty(t); it.text=p.qty!=null?fmtQty(p.qty,p.unit,p.name):t; } dlg.close(); commit(); toast("Vorrat korrigiert"); break; }
     case "textedit": { const t=(fd.text||"").replace(/\s+$/,""); if(!t.trim()) break; const L=f.dataset.kind==="note"?(state.notes||[]):state.todos, x=L.find(y=>y.id===f.dataset.id); if(x){ x.text=t; if(x.edited!==undefined||f.dataset.kind==="note") x.edited=Date.now(); } dlg.close(); commit(); toast("Gespeichert"); break; }
     case "note": state.notes=state.notes||[]; state.notes.push({id:uid(),text:fd.text.trim(),kind:NOTE_KINDS[fd.kind]?fd.kind:"idee",created:Date.now()}); commit(); break;
     case "deadline": state.deadlines=state.deadlines||[]; state.deadlines.push({id:uid(),title:fd.title.trim(),date:fd.date}); commit(); toast("Abgabe gespeichert"); break;
